@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="950" viewBox="0 0 1200 950">
+<rect width="1200" height="950" fill="#eaf3f8"/>
+<rect x="30" y="30" width="1140" height="890" rx="30" fill="#cfe5f0" stroke="#8fb8cc" stroke-width="3"/>
+<text x="70" y="62" font-family="Amiri, Traditional Arabic, serif" font-size="18" text-anchor="start" font-weight="bold" fill="#1a2b3c">بحيرة الضباب (ميرافيا)</text>
+<rect x="500" y="380" width="200" height="190" rx="12" fill="#d9e8d6" stroke="#3b5566" stroke-width="2"/>
+<text x="600" y="425" font-family="Amiri, Traditional Arabic, serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a2b3c">ساحة الميزان</text>
+<rect x="565" y="440" width="70" height="100" rx="6" fill="#b7a98f" stroke="#6b5d43" stroke-width="2"/>
+<text x="600" y="560" font-family="Amiri, Traditional Arabic, serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#1a2b3c">برج الحجر</text>
+<text x="600" y="580" font-family="Amiri, Traditional Arabic, serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1a2b3c">(السُّفل المختوم تحته)</text>
+<rect x="180" y="300" width="150" height="70" rx="12" fill="#e8d9c8" stroke="#3b5566" stroke-width="2"/>
+<text x="255" y="342" font-family="Amiri, Traditional Arabic, serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a2b3c">Vos — النار</text>
+<rect x="150" y="480" width="150" height="70" rx="12" fill="#e8d9c8" stroke="#3b5566" stroke-width="2"/>
+<text x="225" y="522" font-family="Amiri, Traditional Arabic, serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a2b3c">Siva — النور</text>
+<rect x="260" y="640" width="150" height="70" rx="12" fill="#e8d9c8" stroke="#3b5566" stroke-width="2"/>
+<text x="335" y="682" font-family="Amiri, Traditional Arabic, serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a2b3c">Tema — الأرض</text>
+<rect x="470" y="720" width="150" height="70" rx="12" fill="#e8d9c8" stroke="#3b5566" stroke-width="2"/>
+<text x="545" y="762" font-family="Amiri, Traditional Arabic, serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a2b3c">Myrael — الضباب</text>
+<rect x="720" y="720" width="150" height="70" rx="12" fill="#e8d9c8" stroke="#3b5566" stroke-width="2"/>
+<text x="795" y="762" font-family="Amiri, Traditional Arabic, serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a2b3c">Lilen — الظل</text>
+<rect x="930" y="640" width="150" height="70" rx="12" fill="#e8d9c8" stroke="#3b5566" stroke-width="2"/>
+<text x="1005" y="682" font-family="Amiri, Traditional Arabic, serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a2b3c">Rien — الماء</text>
+<rect x="1010" y="470" width="150" height="70" rx="12" fill="#e8d9c8" stroke="#3b5566" stroke-width="2"/>
+<text x="1085" y="512" font-family="Amiri, Traditional Arabic, serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a2b3c">Vae — الرياح</text>
+<line x1="255" y1="335" x2="600" y2="475" stroke="#7a8f9c" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="225" y1="515" x2="600" y2="475" stroke="#7a8f9c" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="335" y1="675" x2="600" y2="475" stroke="#7a8f9c" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="545" y1="755" x2="600" y2="475" stroke="#7a8f9c" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="795" y1="755" x2="600" y2="475" stroke="#7a8f9c" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="1005" y1="675" x2="600" y2="475" stroke="#7a8f9c" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="1085" y1="505" x2="600" y2="475" stroke="#7a8f9c" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="320" y="300" width="130" height="80" rx="12" fill="#dce7f0" stroke="#3b5566" stroke-width="2"/>
+<text x="385" y="346" font-family="Amiri, Traditional Arabic, serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a2b3c">الخزانة</text>
+<rect x="300" y="170" width="150" height="80" rx="12" fill="#dce7f0" stroke="#3b5566" stroke-width="2"/>
+<text x="375" y="216" font-family="Amiri, Traditional Arabic, serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a2b3c">المائدة والمطبخ</text>
+<rect x="480" y="170" width="130" height="80" rx="12" fill="#dce7f0" stroke="#3b5566" stroke-width="2"/>
+<text x="545" y="216" font-family="Amiri, Traditional Arabic, serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a2b3c">بيت الماء</text>
+<rect x="650" y="300" width="130" height="80" rx="12" fill="#dce7f0" stroke="#3b5566" stroke-width="2"/>
+<text x="715" y="346" font-family="Amiri, Traditional Arabic, serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a2b3c">قاعة الأخلاق</text>
+<rect x="70" y="90" width="230" height="110" rx="12" fill="#d8d2c4" stroke="#3b5566" stroke-width="2"/>
+<text x="185" y="150" font-family="Amiri, Traditional Arabic, serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a2b3c">ممرّات الحديد</text>
+<text x="185" y="172" font-family="Amiri, Traditional Arabic, serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1a2b3c">(الميدان والساحة)</text>
+<line x1="185" y1="90" x2="185" y2="45" stroke="#6b5d43" stroke-width="4"/>
+<text x="185" y="38" font-family="Amiri, Traditional Arabic, serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a2b3c">↑ أرض الأقزام</text>
+<line x1="1060" y1="120" x2="1120" y2="60" stroke="#7a8f9c" stroke-width="4" stroke-dasharray="8 6"/>
+<text x="1010" y="105" font-family="Amiri, Traditional Arabic, serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a2b3c">جسر الدخول (ينسي الوصول)</text>
+<rect x="1040" y="120" width="34" height="34" rx="6" fill="#b7a98f" stroke="#6b5d43" stroke-width="2"/>
+<text x="1057" y="112" font-family="Amiri, Traditional Arabic, serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a2b3c">عتبة أوريس</text>
+<rect x="1110" y="35" width="60" height="30" rx="6" fill="#c9b892" stroke="#6b5d43" stroke-width="2"/>
+<text x="1140" y="28" font-family="Amiri, Traditional Arabic, serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a2b3c">الرصيف الأول</text>
+<rect x="860" y="800" width="170" height="80" rx="12" fill="#d6d6d6" stroke="#3b5566" stroke-width="2"/>
+<text x="945" y="845" font-family="Amiri, Traditional Arabic, serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a2b3c">البيت الصامت</text>
+<line x1="770" y1="800" x2="860" y2="830" stroke="#7a8f9c" stroke-width="4" stroke-dasharray="8 6"/>
+<text x="815" y="790" font-family="Amiri, Traditional Arabic, serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a2b3c">جسر الوداع</text>
+<rect x="1050" y="835" width="80" height="28" rx="6" fill="#c9b892" stroke="#6b5d43" stroke-width="2"/>
+<text x="1090" y="880" font-family="Amiri, Traditional Arabic, serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a2b3c">رصيف الوداع (قوارب بلا مجداف)</text>
+<line x1="1030" y1="845" x2="1050" y2="849" stroke="#6b5d43" stroke-width="3"/>
+<rect x="60" y="760" width="260" height="120" rx="12" fill="#f7f3ea" stroke="#3b5566" stroke-width="2"/>
+<text x="190" y="785" font-family="Amiri, Traditional Arabic, serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a2b3c">المفتاح</text>
+<text x="190" y="810" font-family="Amiri, Traditional Arabic, serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a2b3c">خطوط متقطعة = جسور (كل جسر ينسّيك)</text>
+<text x="190" y="830" font-family="Amiri, Traditional Arabic, serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a2b3c">الحافٍ يمشي: لا أحذية داخل العتبة</text>
+<text x="190" y="850" font-family="Amiri, Traditional Arabic, serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a2b3c">المدرسة تُرى بالقُرب لا بالبصر</text>
+<text x="600" y="915" font-family="Amiri, Traditional Arabic, serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a2b3c">111 — خريطة الحرم الكامل: من عتبة أوريس إلى رصيف الوداع</text>
+</svg>

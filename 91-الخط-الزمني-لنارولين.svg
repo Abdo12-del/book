@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1120" viewBox="0 0 1760 1120">
+<style>text{font-family:"Segoe UI","Tahoma","Arial",sans-serif;direction:rtl}.t{font-size:15px;fill:#241c12;paint-order:stroke;stroke:#f6f0e2;stroke-width:3.5px;stroke-linejoin:round}.ts{font-size:12.5px;fill:#4a3b28;paint-order:stroke;stroke:#f6f0e2;stroke-width:3px;stroke-linejoin:round}.ttl{font-size:28px;fill:#241c12}.sub{font-size:15px;fill:#5a4a34}.yr{font-size:13px;fill:#3a2e1e}.lg{font-size:14px;fill:#241c12}</style>
+<rect width="1760" height="1120" fill="#f6f0e2"/>
+<text class="ttl" x="880" y="44" text-anchor="middle">الخط الزمني لنارولين — ع.م / ب.س (العام الملكي وبعد السقوط)</text>
+<text class="sub" x="880" y="70" text-anchor="middle">السالب قبل الصفر — ع.م 0 = بداية العصر الذهبي [تصميم] — ب.س N = ع.م N للسنوات ≥ 131 — التفصيل في وثيقة 91</text>
+<rect x="154.4" y="150" width="444.1" height="46" fill="#c9b896" stroke="#6b5a41" stroke-width="1.5"/>
+<text class="ts" x="376.5" y="178" text-anchor="middle">العصر الأول</text>
+<rect x="598.5" y="150" width="222.1" height="46" fill="#dcd3c0" stroke="#6b5a41" stroke-width="1.5"/>
+<text class="ts" x="709.6" y="178" text-anchor="middle">فجوة وثائق</text>
+<rect x="820.6" y="150" width="222.1" height="46" fill="#b9a67e" stroke="#6b5a41" stroke-width="1.5"/>
+<text class="ts" x="931.6" y="178" text-anchor="middle">التأسيس الخفي</text>
+<rect x="1042.7" y="150" width="421.9" height="46" fill="#d8c98a" stroke="#6b5a41" stroke-width="1.5"/>
+<text class="ts" x="1253.6" y="178" text-anchor="middle">العصر الذهبي</text>
+<rect x="1464.6" y="150" width="119.9" height="46" fill="#cfa277" stroke="#6b5a41" stroke-width="1.5"/>
+<text class="ts" x="1524.6" y="178" text-anchor="middle">عهد التسميم</text>
+<rect x="1584.5" y="150" width="53.3" height="46" fill="#b57f7f" stroke="#6b5a41" stroke-width="1.5"/>
+<text class="ts" x="1611.2" y="178" text-anchor="middle">العهد الدموي</text>
+<rect x="1637.8" y="150" width="17.8" height="46" fill="#8fa8b8" stroke="#6b5a41" stroke-width="1.5"/>
+<text class="ts" x="1646.7" y="178" text-anchor="middle">عصر التحوّل</text>
+<rect x="1655.6" y="150" width="17.8" height="46" fill="#7d8fa0" stroke="#6b5a41" stroke-width="1.5"/>
+<text class="ts" x="1664.5" y="178" text-anchor="middle">الحرب الكبرى</text>
+<line x1="110" y1="235" x2="1700" y2="235" stroke="#3a2e1e" stroke-width="3"/>
+<line x1="154.4" y1="235" x2="154.4" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="154.4" y="261" text-anchor="middle">-200</text>
+<line x1="243.2" y1="235" x2="243.2" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="243.2" y="261" text-anchor="middle">-180</text>
+<line x1="332.1" y1="235" x2="332.1" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="332.1" y="261" text-anchor="middle">-160</text>
+<line x1="420.9" y1="235" x2="420.9" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="420.9" y="261" text-anchor="middle">-140</text>
+<line x1="509.7" y1="235" x2="509.7" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="509.7" y="261" text-anchor="middle">-120</text>
+<line x1="598.5" y1="235" x2="598.5" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="598.5" y="261" text-anchor="middle">-100</text>
+<line x1="687.4" y1="235" x2="687.4" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="687.4" y="261" text-anchor="middle">-80</text>
+<line x1="776.2" y1="235" x2="776.2" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="776.2" y="261" text-anchor="middle">-60</text>
+<line x1="865.0" y1="235" x2="865.0" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="865.0" y="261" text-anchor="middle">-40</text>
+<line x1="953.9" y1="235" x2="953.9" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="953.9" y="261" text-anchor="middle">-20</text>
+<line x1="1042.7" y1="235" x2="1042.7" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="1042.7" y="261" text-anchor="middle">0</text>
+<line x1="1131.5" y1="235" x2="1131.5" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="1131.5" y="261" text-anchor="middle">20</text>
+<line x1="1220.3" y1="235" x2="1220.3" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="1220.3" y="261" text-anchor="middle">40</text>
+<line x1="1309.2" y1="235" x2="1309.2" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="1309.2" y="261" text-anchor="middle">60</text>
+<line x1="1398.0" y1="235" x2="1398.0" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="1398.0" y="261" text-anchor="middle">80</text>
+<line x1="1486.8" y1="235" x2="1486.8" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="1486.8" y="261" text-anchor="middle">100</text>
+<line x1="1575.6" y1="235" x2="1575.6" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="1575.6" y="261" text-anchor="middle">120</text>
+<line x1="1664.5" y1="235" x2="1664.5" y2="243" stroke="#3a2e1e" stroke-width="2"/>
+<text class="yr" x="1664.5" y="261" text-anchor="middle">140</text>
+<text class="yr" x="1700.0" y="261" text-anchor="middle">ب.س</text>
+<line x1="820.6" y1="235" x2="820.6" y2="275" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="820.6" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="820.6" y="289" text-anchor="middle">تأسيس أكاديمية الضباب</text>
+<line x1="1375.8" y1="235" x2="1375.8" y2="309" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1375.8" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1375.8" y="323" text-anchor="middle">ظهور الخشبيين</text>
+<line x1="1420.2" y1="235" x2="1420.2" y2="343" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1420.2" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1420.2" y="357" text-anchor="middle">تفرّع الأوكتاري</text>
+<line x1="1433.5" y1="235" x2="1433.5" y2="275" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1433.5" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1433.5" y="289" text-anchor="middle">المرآة المكسورة</text>
+<line x1="1464.6" y1="235" x2="1464.6" y2="309" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1464.6" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1464.6" y="323" text-anchor="middle">تسميم الوريث</text>
+<line x1="1473.5" y1="235" x2="1473.5" y2="343" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1473.5" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1473.5" y="357" text-anchor="middle">أول الهجناء</text>
+<line x1="1486.8" y1="235" x2="1486.8" y2="377" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1486.8" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1486.8" y="391" text-anchor="middle">ليث + الليانا</text>
+<line x1="1517.9" y1="235" x2="1517.9" y2="275" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1517.9" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1517.9" y="289" text-anchor="middle">ولادة ألين</text>
+<line x1="1531.2" y1="235" x2="1531.2" y2="309" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1531.2" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1531.2" y="323" text-anchor="middle">تسمية «لينيار»</text>
+<line x1="1553.4" y1="235" x2="1553.4" y2="343" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1553.4" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1553.4" y="357" text-anchor="middle">حلف الأقمار الخفية</text>
+<line x1="1575.6" y1="235" x2="1575.6" y2="377" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1575.6" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1575.6" y="391" text-anchor="middle">ولادة إيرا</text>
+<line x1="1584.5" y1="235" x2="1584.5" y2="275" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1584.5" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1584.5" y="289" text-anchor="middle">المجزرة ومقتل آرون</text>
+<line x1="1589.0" y1="235" x2="1589.0" y2="309" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1589.0" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1589.0" y="323" text-anchor="middle">الحداد 12 سنة</text>
+<line x1="1624.5" y1="235" x2="1624.5" y2="343" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1624.5" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1624.5" y="357" text-anchor="middle">كايل يعثر على إيرا (10)</text>
+<line x1="1628.9" y1="235" x2="1628.9" y2="377" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1628.9" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1628.9" y="391" text-anchor="middle">وفاة كايل / الأكاديمية</text>
+<line x1="1633.4" y1="235" x2="1633.4" y2="275" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1633.4" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1633.4" y="289" text-anchor="middle">تدريبات ممرات الحديد</text>
+<line x1="1637.8" y1="235" x2="1637.8" y2="309" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1637.8" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1637.8" y="323" text-anchor="middle">نهاية الحداد / نوريا</text>
+<line x1="1642.3" y1="235" x2="1642.3" y2="343" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1642.3" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1642.3" y="357" text-anchor="middle">قمة القمر البنفسجي</text>
+<line x1="1651.1" y1="235" x2="1651.1" y2="377" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1651.1" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1651.1" y="391" text-anchor="middle">الرشد الملكي (17)</text>
+<line x1="1655.6" y1="235" x2="1655.6" y2="275" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1655.6" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1655.6" y="289" text-anchor="middle">الحرب الكبرى / †هيمين</text>
+<line x1="1660.0" y1="235" x2="1660.0" y2="309" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1660.0" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1660.0" y="323" text-anchor="middle">تتويج إيرا / بوابة القمر</text>
+<line x1="1557.9" y1="235" x2="1557.9" y2="343" stroke="#8a5a3b" stroke-width="1.6"/>
+<circle cx="1557.9" cy="235" r="4.5" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5"/>
+<text class="ts" x="1557.9" y="357" text-anchor="middle">كارثة المنجم [~]</text>
+<text class="t" x="1700" y="452" text-anchor="end">أعمار الشخصيات (أشرطة الحياة — الوفاة بعلامة ×)</text>
+<rect x="1575.6" y="480" width="97.7" height="16" fill="#8fa8b8" stroke="#3a2e1e" stroke-width="1.5" rx="3"/>
+<text class="ts" x="1567.6" y="493" text-anchor="end">إيرا لينيار (120)</text>
+<rect x="1486.8" y="514" width="186.5" height="16" fill="#8fa8b8" stroke="#3a2e1e" stroke-width="1.5" rx="3"/>
+<text class="ts" x="1478.8" y="527" text-anchor="end">ليث نورلين (100)</text>
+<rect x="1517.9" y="548" width="155.4" height="16" fill="#8fa8b8" stroke="#3a2e1e" stroke-width="1.5" rx="3"/>
+<text class="ts" x="1509.9" y="561" text-anchor="end">ألين (107)</text>
+<rect x="1540.1" y="582" width="115.5" height="16" fill="#8fa8b8" stroke="#3a2e1e" stroke-width="1.5" rx="3"/>
+<text class="ts" x="1655.6" y="595" text-anchor="middle">×</text>
+<text class="ts" x="1532.1" y="595" text-anchor="end">هيمين †138 (~112)</text>
+<rect x="1495.7" y="616" width="177.7" height="16" fill="#8fa8b8" stroke="#3a2e1e" stroke-width="1.5" rx="3"/>
+<text class="ts" x="1487.7" y="629" text-anchor="end">كارڤن (~102)</text>
+<rect x="1287.0" y="650" width="342.0" height="16" fill="#8fa8b8" stroke="#3a2e1e" stroke-width="1.5" rx="3"/>
+<text class="ts" x="1628.9" y="663" text-anchor="middle">×</text>
+<text class="ts" x="1279.0" y="663" text-anchor="end">كايل †132 (~55)</text>
+<rect x="1353.6" y="684" width="284.2" height="16" fill="#8fa8b8" stroke="#3a2e1e" stroke-width="1.5" rx="3"/>
+<text class="ts" x="1637.8" y="697" text-anchor="middle">×</text>
+<text class="ts" x="1345.6" y="697" text-anchor="end">ميرينا †134 (~70)</text>
+<rect x="1318.0" y="718" width="355.3" height="16" fill="#8fa8b8" stroke="#3a2e1e" stroke-width="1.5" rx="3"/>
+<text class="ts" x="1310.0" y="731" text-anchor="end">فالندور (~62)</text>
+<rect x="687.4" y="752" width="986.0" height="16" fill="#8fa8b8" stroke="#3a2e1e" stroke-width="1.5" rx="3"/>
+<text class="ts" x="679.4" y="765" text-anchor="end">أوريس فلاكورن (~−80)</text>
+<text class="t" x="1700" y="834" text-anchor="end">أطياف الهجناء الستة («الأجيال» = أطياف دم لا نسب ولادي)</text>
+<rect x="1469.1" y="850" width="17.8" height="20" fill="#c9a227" stroke="#241c12" stroke-width="1.5" rx="3" opacity="0.9"/>
+<text class="ts" x="1496.8" y="865" text-anchor="start">الأول: جان×بشر (96–100)</text>
+<rect x="1486.8" y="884" width="35.5" height="20" fill="#b98a4a" stroke="#241c12" stroke-width="1.5" rx="3" opacity="0.9"/>
+<text class="ts" x="1532.3" y="899" text-anchor="start">الثاني: البصيرة (100–108)</text>
+<rect x="1522.3" y="918" width="17.8" height="20" fill="#c7c7c7" stroke="#241c12" stroke-width="1.5" rx="3" opacity="0.9"/>
+<text class="ts" x="1550.1" y="933" text-anchor="start">الثالث: [فجوة] (108–112)</text>
+<rect x="1540.1" y="952" width="35.5" height="20" fill="#a8763f" stroke="#241c12" stroke-width="1.5" rx="3" opacity="0.9"/>
+<text class="ts" x="1585.6" y="967" text-anchor="start">الرابع: جان×أقزام (112–120)</text>
+<rect x="1517.9" y="986" width="35.5" height="20" fill="#8a5a3b" stroke="#241c12" stroke-width="1.5" rx="3" opacity="0.9"/>
+<text class="ts" x="1563.4" y="1001" text-anchor="start">الخامس: خماسي (107–115)</text>
+<rect x="1575.6" y="1020" width="44.4" height="20" fill="#8a3b2f" stroke="#241c12" stroke-width="1.5" rx="3" opacity="0.9"/>
+<text class="ts" x="1630.1" y="1035" text-anchor="start">السادس: نسل لينيار (120–130)</text>
+<line x1="1584.5" y1="150" x2="1584.5" y2="1050" stroke="#7a2e2e" stroke-width="2.5" stroke-dasharray="8,6"/>
+<text class="ts" x="1592.5" y="214" fill="#7a2e2e">السقوط: مجزرة ليالي السكاكين الثلاث (122)</text>
+<line x1="1624.5" y1="235" x2="1624.5" y2="1050" stroke="#2e5a7a" stroke-width="2" stroke-dasharray="6,5"/>
+<text class="ts" x="1632.5" y="234" fill="#2e5a7a">بداية الرواية الرئيسية (ع.م 131 = ب.س 131)</text>
+<rect x="110" y="1000" width="1180" height="92" fill="#efe6d2" stroke="#6b5a41" stroke-width="2"/>
+<text class="lg" x="700" y="1026" text-anchor="middle" font-weight="bold">مفتاح: الدوائر = أحداث موثقة [88] — «~» تقدير [تصميم] — الخط الأحمر = السقوط 122 — الأزرق = بداية الرواية 131 — «؟» في الوثيقة = غير محسوم</text>
+<text class="lg" x="700" y="1056" text-anchor="middle">مسائل معلقة: ميلاد إيرا (120/123) — أسماء إلثارون/إيلثاريون/آرون — قلادة الـ18 سنة (122+18=140) — كلها في قسم 7 من وثيقة 91</text>
+<text class="lg" x="700" y="1080" text-anchor="middle">قاعدة العمر: العمر في السنة Y = Y − سنة الميلاد</text>
+</svg>

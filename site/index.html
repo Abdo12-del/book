@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نارولين — أرشيف العالم الحيّ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0b0d; --bg2:#141013; --panel:#1a1418; --panel2:#221a1e; --panel3:#2a2026;
+  --gold:#c9a45c; --gold2:#e8cc8e; --blood:#8e2f2f; --blood2:#c05548;
+  --mist:#7d93a6; --green:#4c915f; --text:#e9dfd3; --dim:#a2907f; --line:#382b2e;
+  --top:52px; --side:280px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;font-size:15px;overflow:hidden}
+h1,h2,h3,h4,.serif{font-family:'Amiri',serif}
+a{color:var(--gold2);text-decoration:none;cursor:pointer}
+::selection{background:var(--blood);color:#fff}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#3d2d31;border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ================= TOP BAR ================= */
+#top{position:fixed;top:0;right:0;left:0;height:var(--top);z-index:200;
+  background:rgba(14,11,13,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:.75rem;padding:0 1rem}
+#top .brand{font-family:'Amiri',serif;font-size:1.22rem;color:var(--gold2);font-weight:700;white-space:nowrap}
+#top .brand span{color:var(--dim);font-family:'Cairo';font-size:.68rem;letter-spacing:2px;margin-right:.5rem}
+#topBtns{display:flex;gap:.35rem;flex-wrap:nowrap;overflow-x:auto}
+.vbtn{background:transparent;border:1px solid transparent;color:var(--dim);padding:.34rem .82rem;
+  border-radius:9px;font-size:.845rem;cursor:pointer;font-family:'Cairo';white-space:nowrap;transition:.2s}
+.vbtn:hover{color:var(--gold2);background:rgba(201,164,92,.1)}
+.vbtn.on{color:var(--gold2);background:rgba(201,164,92,.16);border-color:rgba(201,164,92,.35)}
+#searchBtn{margin-right:auto;display:flex;align-items:center;gap:.55rem;background:var(--panel2);
+  border:1px solid var(--line);color:var(--dim);padding:.36rem .95rem;border-radius:10px;cursor:pointer;font-family:'Cairo';font-size:.84rem;transition:.2s}
+#searchBtn:hover{border-color:var(--gold);color:var(--gold2)}
+#searchBtn kbd{background:var(--panel3);border:1px solid var(--line);border-radius:5px;padding:.05rem .42rem;font-size:.72rem}
+
+/* ================= SIDEBAR TREE ================= */
+#sidebar{position:fixed;top:var(--top);right:0;bottom:0;width:var(--side);z-index:150;
+  background:var(--bg2);border-left:1px solid var(--line);overflow-y:auto;padding:.9rem .65rem 3rem}
+#sidebar .world{display:flex;align-items:center;gap:.55rem;padding:.55rem .75rem;border-radius:11px;
+  background:linear-gradient(135deg,rgba(142,47,47,.22),rgba(201,164,92,.1));border:1px solid rgba(201,164,92,.28);margin-bottom:.85rem}
+#sidebar .world .em{font-size:1.25rem}
+#sidebar .world b{color:var(--gold2);font-family:'Amiri',serif;font-size:1.02rem;display:block;line-height:1.3}
+#sidebar .world small{color:var(--dim);font-size:.7rem;letter-spacing:1.5px}
+.tree-cat{margin:.15rem 0}
+.tree-cat>.cat-h{display:flex;align-items:center;gap:.5rem;padding:.48rem .7rem;border-radius:9px;cursor:pointer;
+  color:var(--text);font-weight:600;font-size:.92rem;transition:.18s;user-select:none}
+.tree-cat>.cat-h:hover{background:rgba(201,164,92,.09)}
+.tree-cat>.cat-h .caret{margin-right:auto;color:var(--dim);font-size:.72rem;transition:transform .25s}
+.tree-cat.closed>.cat-h .caret{transform:rotate(90deg)}
+.tree-cat.closed>.tree-items{display:none}
+.tree-items{padding:.15rem 0 .35rem 0}
+.tree-item{display:flex;align-items:center;gap:.52rem;padding:.36rem .75rem .36rem 1.95rem;border-radius:8px;
+  cursor:pointer;color:var(--dim);font-size:.865rem;transition:.16s}
+.tree-item:hover{background:rgba(201,164,92,.09);color:var(--text)}
+.tree-item.active{background:rgba(201,164,92,.18);color:var(--gold2)}
+.tree-item .dot{width:6px;height:6px;border-radius:99px;background:var(--line);flex-shrink:0}
+.tree-item.active .dot{background:var(--gold)}
+#collapseSide{position:absolute;bottom:12px;right:12px;left:12px;background:var(--panel2);border:1px solid var(--line);
+  color:var(--dim);border-radius:9px;padding:.5rem;cursor:pointer;font-family:'Cairo';font-size:.82rem}
+body.side-collapsed #sidebar{transform:translateX(100%)}
+body.side-collapsed{--side:0px}
+
+/* ================= MAIN ================= */
+#main{position:fixed;top:var(--top);right:var(--side);left:0;bottom:0;overflow-y:auto;scroll-behavior:smooth}
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{max-width:1050px;margin:0 auto;padding:2.2rem 2.2rem 4.5rem}
+
+/* ================= DASHBOARD ================= */
+.dash-hero{position:relative;border-radius:18px;overflow:hidden;height:300px;margin-bottom:1.6rem;border:1px solid var(--line)}
+.dash-hero img{width:100%;height:100%;object-fit:cover}
+.dash-hero .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,13,.92) 18%,rgba(14,11,13,.25));display:flex;flex-direction:column;justify-content:center;padding:2.4rem}
+.dash-hero h1{font-size:2.65rem;color:var(--gold2);text-shadow:0 3px 22px #000}
+.dash-hero p{color:var(--text);max-width:430px;margin-top:.45rem;text-shadow:0 2px 10px #000}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.95rem;margin:1.45rem 0}
+.stat-c{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.25rem;text-align:center}
+.stat-c b{display:block;font-size:1.85rem;color:var(--gold2);font-family:'Amiri',serif}
+.stat-c span{color:var(--dim);font-size:.82rem}
+.dash-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:1.15rem}
+@media(max-width:900px){.dash-grid{grid-template-columns:1fr}}
+.widget{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.widget-h{display:flex;align-items:center;gap:.6rem;padding:.95rem 1.25rem;border-bottom:1px solid var(--line);font-weight:600}
+.widget-h .more{margin-right:auto;color:var(--dim);font-size:.8rem;cursor:pointer}
+.widget-h .more:hover{color:var(--gold2)}
+.widget-b{padding:1.05rem 1.25rem}
+.wlist-item{display:flex;gap:.75rem;align-items:center;padding:.55rem .35rem;border-bottom:1px dashed rgba(56,43,46,.65);cursor:pointer;border-radius:8px}
+.wlist-item:last-child{border:none}
+.wlist-item:hover{background:rgba(201,164,92,.07)}
+.wlist-item .ic{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--panel3);flex-shrink:0}
+.wlist-item b{display:block;font-size:.92rem}
+.wlist-item span{color:var(--dim);font-size:.78rem}
+.mini-tl{display:flex;gap:.7rem;overflow-x:auto;padding:.35rem .15rem .85rem}
+.mini-tl .m{min-width:148px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:.85rem .95rem;cursor:pointer;transition:.22s}
+.mini-tl .m:hover{border-color:rgba(201,164,92,.5);transform:translateY(-3px)}
+.mini-tl .m .y{font-family:'Amiri',serif;color:var(--gold2);font-size:1.35rem;line-height:1}
+.mini-tl .m p{font-size:.79rem;color:var(--dim);margin-top:.3rem}
+
+/* ================= ARTICLE (World Anvil anatomy) ================= */
+.art-head{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:1.55rem;min-height:150px}
+.art-head img{width:100%;height:225px;object-fit:cover;display:block}
+.art-head .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,13,.1),rgba(14,11,13,.94));display:flex;flex-direction:column;justify-content:flex-end;padding:1.45rem 1.75rem}
+.crumb{color:var(--dim);font-size:.8rem;letter-spacing:.5px;margin-bottom:.35rem}
+.crumb a{color:var(--gold2)}
+.art-head h1{font-size:2.35rem;color:var(--gold2);text-shadow:0 3px 18px #000;line-height:1.25}
+.art-head .epi{color:var(--blood2);font-size:1.02rem;margin-top:.18rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:.42rem;margin-top:.75rem}
+.chip{font-size:.735rem;padding:.24rem .8rem;border-radius:99px;border:1px solid var(--line);color:var(--dim);background:rgba(14,11,13,.55)}
+.chip.gold{border-color:rgba(201,164,92,.55);color:var(--gold2)}
+.chip.red{border-color:rgba(192,85,72,.55);color:var(--blood2)}
+.chip.mist{border-color:rgba(125,147,166,.55);color:var(--mist)}
+.chip.green{border-color:rgba(76,145,95,.55);color:#7dbb8c}
+
+.art-cols{display:grid;grid-template-columns:1fr 300px;gap:1.55rem;align-items:start}
+@media(max-width:920px){.art-cols{grid-template-columns:1fr}}
+.art-body{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.85rem 2rem}
+.art-body h2{color:var(--gold2);font-size:1.42rem;margin:1.35rem 0 .6rem}
+.art-body h2:first-child{margin-top:0}
+.art-body p{margin:.62rem 0;color:var(--text);opacity:.94}
+.art-body .vignette{font-family:'Amiri',serif;font-size:1.14rem;color:var(--gold2);
+  border-right:3px solid var(--blood2);padding:.65rem 1.15rem;background:rgba(142,47,47,.1);border-radius:10px;margin:1.05rem 0}
+.art-body ul{margin:.65rem 1.35rem;color:var(--dim)}
+.art-body li{margin:.32rem 0}
+.secret-\boxed{background:rgba(142,47,47,.13);border:1px solid rgba(142,47,47,.4);border-radius:12px;padding:.95rem 1.25rem;margin:1.15rem 0}
+.secret-box b{color:var(--blood2)}
+.link-a{color:var(--gold2);border-bottom:1px dashed rgba(232,204,142,.55);cursor:pointer;padding:0 2px;border-radius:3px}
+.link-a:hover{background:rgba(201,164,92,.16)}
+
+/* infobox (WA sidebar) */
+.info-\boxed{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:sticky;top:1.15rem}
+.info-box .ib-img{height:170px;position:relative}
+.info-box .ib-img img{width:100%;height:100%;object-fit:cover}
+.info-box .ib-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(26,20,24,.95))}
+.ib-rows{padding:.95rem 1.15rem 1.25rem}
+.ib-row{display:flex;justify-content:space-between;gap:.75rem;padding:.52rem .15rem;border-bottom:1px dashed rgba(56,43,46,.7);font-size:.865rem}
+.ib-row:last-child{border:none}
+.ib-row .k{color:var(--dim);flex-shrink:0}
+.ib-row .v{color:var(--text);text-align:left}
+.ib-title{padding:.85rem 1.15rem .25rem;color:var(--gold2);font-family:'Amiri',serif;font-size:1.12rem}
+.ib-sec{padding:.75rem 1.15rem .25rem;color:var(--blood2);font-size:.82rem;letter-spacing:1.5px;font-weight:600}
+.rel-list{padding:.35rem 1.15rem 1.15rem}
+.rel-item{display:flex;align-items:center;gap:.55rem;padding:.42rem .15rem;font-size:.875rem;border-bottom:1px dashed rgba(56,43,46,.6);cursor:pointer;border-radius:7px}
+.rel-item:last-child{border:none}
+.rel-item:hover{background:rgba(201,164,92,.08)}
+.rel-item .em{width:28px;height:28px;border-radius:7px;background:var(--panel3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rel-item span{color:var(--dim);font-size:.76rem;display:block}
+.quote-\boxed{margin-top:1.45rem;background:linear-gradient(140deg,rgba(125,147,166,.12),rgba(26,20,24,.4));
+  border:1px solid rgba(125,147,166,.35);border-radius:13px;padding:1.15rem 1.45rem;font-family:'Amiri',serif;font-size:1.12rem;color:var(--mist);position:relative}
+.quote-box::before{content:'❞';position:absolute;top:6px;left:14px;font-size:2.2rem;opacity:.35}
+.src-\boxed{margin-top:1.35rem;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:1.15rem 1.35rem}
+.src-box h4{color:var(--gold2);font-size:1.02rem;margin-bottom:.55rem}
+.src-box p{font-size:.855rem;color:var(--dim);margin:.28rem 0}
+
+/* ================= MAP VIEW ================= */
+.map-shell{display:grid;grid-template-columns:1fr 320px;gap:1.15rem;align-items:start}
+@media(max-width:980px){.map-shell{grid-template-columns:1fr}}
+.map-canvas{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;user-select:none}
+.map-canvas img{width:100%;display:block}
+.pin{position:absolute;transform:translate(50%,-50%);cursor:pointer;z-index:5}
+.pin .p-dot{width:17px;height:17px;border-radius:99px;background:var(--blood2);border:2.5px solid var(--gold2);
+  box-shadow:0 0 0 5px rgba(192,85,72,.3),0 4px 14px rgba(0,0,0,.65);transition:.22s}
+.pin:hover .p-dot,.pin.on .p-dot{transform:scale(1.35);background:var(--gold2);box-shadow:0 0 0 8px rgba(201,164,92,.35)}
+.pin .p-lbl{position:absolute;top:-9px;right:26px;white-space:nowrap;background:rgba(14,11,13,.85);border:1px solid var(--line);
+  color:var(--gold2);font-size:.735rem;padding:.16rem .62rem;border-radius:99px;pointer-events:none;opacity:0;transition:.22s}
+.pin:hover .p-lbl,.pin.on .p-lbl{opacity:1;right:24px}
+.map-scale{position:absolute;bottom:12px;right:14px;background:rgba(14,11,13,.8);border:1px solid var(--line);
+  border-radius:9px;padding:.45rem .85rem;font-size:.76rem;color:var(--dim);z-index:6}
+.map-scale b{color:var(--gold2)}
+.pin-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:sticky;top:1.15rem;min-height:280px}
+.pin-panel .pp-h{padding:1.15rem 1.25rem .35rem}
+.pin-panel .pp-h h3{color:var(--gold2);font-size:1.28rem}
+.pin-panel .pp-h .epi{color:var(--blood2);font-size:.865rem}
+.pin-panel .pp-b{padding:.75rem 1.25rem 1.35rem}
+.pin-panel .pp-b p{font-size:.9rem;color:var(--dim);margin:.55rem 0}
+.travel-t{width:100%;border-collapse:collapse;margin-top:.85rem;font-size:.82rem}
+.travel-t th{color:var(--gold2);text-align:right;padding:.45rem .35rem;border-bottom:1px solid var(--line)}
+.travel-t td{padding:.42rem .35rem;border-bottom:1px dashed rgba(56,43,46,.7);color:var(--dim)}
+.travel-t td:first-child{color:var(--text)}
+.map-toggle{display:flex;gap:.5rem;margin-bottom:.95rem}
+.mt-btn{background:var(--panel2);border:1px solid var(--line);color:var(--dim);border-radius:9px;padding:.42rem 1.05rem;cursor:pointer;font-family:'Cairo';font-size:.82rem}
+.mt-btn.on{border-color:var(--gold);color:var(--gold2);background:rgba(201,164,92,.12)}
+
+/* ================= TIMELINE VIEW ================= */
+.tl-full{position:relative;padding-right:2.25rem}
+.tl-full::before{content:'';position:absolute;right:1.05rem;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--blood2),var(--gold),transparent)}
+.tl-row{position:relative;margin-bottom:1.15rem;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:1.15rem 1.55rem;cursor:pointer;transition:.25s}
+.tl-row:hover{border-color:rgba(201,164,92,.45);transform:translateX(-6px)}
+.tl-row::before{content:'';position:absolute;right:-1.82rem;top:1.65rem;width:13px;height:13px;border-radius:99px;
+  background:var(--blood2);border:3px solid var(--gold2);box-shadow:0 0 0 5px rgba(192,85,72,.22)}
+.tl-row.major{background:linear-gradient(150deg,rgba(142,47,47,.2),var(--panel))}
+.tl-row.major::before{background:var(--gold2)}
+.tl-y{font-family:'Amiri',serif;font-size:1.65rem;color:var(--gold2);line-height:1}
+.tl-row h4{margin:.35rem 0 .3rem}
+.tl-row p{color:var(--dim);font-size:.9rem}
+
+/* ================= LANG / GOV ================= */
+.lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.95rem}
+.lang-c{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:1.15rem;text-align:center;transition:.25s}
+.lang-c:hover{border-color:rgba(201,164,92,.5);transform:translateY(-4px)}
+.lang-c .w{font-family:'Amiri',serif;font-size:1.55rem;color:var(--gold2)}
+.lang-c .m{color:var(--blood2);font-weight:700}
+.lang-c .o{color:var(--dim);font-size:.78rem;margin-top:.3rem}
+.gov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:1.05rem;margin-top:1.55rem}
+.gov-c{border-radius:14px;padding:1.25rem 1.35rem;border:1px solid}
+.gov-c .code{font-family:'Amiri',serif;font-size:1.35rem;font-weight:700;display:block;margin-bottom:.42rem}
+.gov-c p{font-size:.865rem;opacity:.94}
+.gov-c.src{background:rgba(125,147,166,.1);border-color:rgba(125,147,166,.42)}.gov-c.src .code{color:var(--mist)}
+.gov-c.des{background:rgba(201,164,92,.09);border-color:rgba(201,164,92,.42)}.gov-c.des .code{color:var(--gold2)}
+.gov-c.ado{background:rgba(76,145,95,.1);border-color:rgba(76,145,95,.42)}.gov-c.ado .code{color:#7dbb8c}
+.gov-c.unk{background:rgba(142,47,47,.12);border-color:rgba(142,47,47,.45)}.gov-c.unk .code{color:var(--blood2)}
+
+/* ================= COMMAND PALETTE ================= */
+#palette{position:fixed;inset:0;z-index:500;background:rgba(8,6,8,.78);backdrop-filter:blur(7px);display:none;justify-content:center;align-items:flex-start;padding:12vh 1rem 1rem}
+#palette.on{display:flex}
+.pal-\boxed{width:100%;max-width:620px;background:var(--panel);border:1px solid rgba(201,164,92,.35);border-radius:17px;overflow:hidden;box-shadow:0 40px 110px rgba(0,0,0,.7)}
+.pal-box input{width:100%;padding:1.15rem 1.45rem;background:transparent;border:none;outline:none;color:var(--text);font-family:'Cairo';font-size:1.08rem;border-bottom:1px solid var(--line)}
+.pal-list{max-height:46vh;overflow-y:auto;padding:.55rem}
+.pal-item{display:flex;align-items:center;gap:.85rem;padding:.72rem .95rem;border-radius:11px;cursor:pointer}
+.pal-item .em{width:36px;height:36px;border-radius:9px;background:var(--panel3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pal-item b{display:block;font-size:.95rem}
+.pal-item span{color:var(--dim);font-size:.78rem}
+.pal-item.sel,.pal-item:hover{background:rgba(201,164,92,.15)}
+.pal-foot{padding:.65rem 1.15rem;border-top:1px solid var(--line);color:var(--dim);font-size:.76rem;display:flex;gap:1.15rem}
+
+/* ================= PORTRAITS & MONOGRAMS ================= */
+.avatar{width:100%;height:100%;object-fit:cover;display:block}
+.mono{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;
+  font-size:1.65rem;color:var(--gold2);background:linear-gradient(140deg,#3a2a30,#241a1e 60%,#1c1418);position:relative}
+.mono::after{content:'';position:absolute;inset:5px;border:1px solid rgba(201,164,92,.35);border-radius:inherit}
+.p-av{width:100%;height:100%;border-radius:inherit;overflow:hidden}
+
+/* ================= RELATION GRAPH ================= */
+.rel-tabs{display:flex;gap:.55rem;margin-bottom:1.25rem}
+.graph-wrap{background:radial-gradient(1200px 700px at 55% 45%,#1d151b,#0e0b0d);border:1px solid var(--line);
+  border-radius:18px;overflow:auto;position:relative}
+.graph-wrap svg{display:block;min-width:1100px;width:100%;height:auto}
+.g-node{cursor:pointer}
+.g-node circle.ph{stroke:var(--gold);stroke-width:2.5;fill:#241a1e}
+.g-node.big circle.ph{stroke-width:3.5}
+.g-node text{fill:var(--text);font-family:'Cairo',sans-serif;font-size:15px;font-weight:600;paint-order:stroke;
+  stroke:rgba(14,11,13,.85);stroke-width:4px;stroke-linejoin:round;text-anchor:middle}
+.g-node:hover circle.ph{stroke:var(--gold2);stroke-width:4}
+.g-node.dim{opacity:.22}
+.g-edge{fill:none;stroke-linecap:round;transition:opacity .3s}
+.g-edge.dim{opacity:.1}
+.g-lbl{fill:var(--dim);font-family:'Cairo';font-size:11.5px;text-anchor:middle;paint-order:stroke;stroke:rgba(14,11,13,.9);stroke-width:3.5px}
+.legend{display:flex;flex-wrap:wrap;gap:1.15rem;padding:1rem 1.35rem;border-top:1px solid var(--line);background:rgba(20,16,19,.7)}
+.legend .li{display:flex;align-items:center;gap:.55rem;font-size:.855rem;color:var(--dim)}
+.legend .ln{width:34px;height:4px;border-radius:99px}
+
+/* ================= FAMILY TREE ================= */
+.fam-cols{display:grid;grid-template-columns:repeat(6,1fr);gap:.85rem;margin:1.35rem 0}
+@media(max-width:1000px){.fam-cols{grid-template-columns:repeat(3,1fr)}}
+.fam-col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.95rem .85rem}
+.fam-col h5{color:var(--blood2);font-size:.82rem;letter-spacing:2px;text-align:center;margin-bottom:.65rem}
+.fam-m{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:.52rem .62rem;margin:.45rem 0;
+  font-size:.795rem;text-align:center;cursor:pointer;transition:.2s}
+.fam-m:hover{border-color:rgba(201,164,92,.5);transform:translateY(-2px)}
+.fam-m b{display:block;color:var(--gold2);font-size:.865rem}
+.fam-m span{color:var(--dim);font-size:.72rem}
+.fam-m.hl{background:rgba(142,47,47,.28);border-color:rgba(192,85,72,.6)}
+.fam-svg{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.15rem;overflow:auto}
+.fam-svg img{width:100%;min-width:800px;display:block;border-radius:10px}
+
+/* portrait card grid */
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.15rem;margin-top:1.45rem}
+.ptile{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.3s}
+.ptile:hover{transform:translateY(-6px);border-color:rgba(201,164,92,.5);box-shadow:0 18px 42px rgba(0,0,0,.55)}
+.ptile .pimg{height:172px;overflow:hidden;position:relative}
+.ptile .pimg img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.ptile:hover .pimg img{transform:scale(1.08)}
+.ptile .pb{padding:.85rem 1rem 1.05rem}
+.ptile .pb b{display:block;color:var(--gold2);font-size:1.02rem}
+.ptile .pb span{color:var(--dim);font-size:.78rem}
+.ptile .pb .st{margin-top:.5rem;display:inline-block;font-size:.7rem;padding:.18rem .62rem;border-radius:99px;border:1px solid rgba(201,164,92,.45);color:var(--gold2)}
+.ptile .pb .st.pending{border-color:rgba(125,147,166,.5);color:var(--mist)}
+
+/* toast */
+#toast{position:fixed;bottom:22px;left:22px;background:var(--panel2);border:1px solid rgba(201,164,92,.45);color:var(--gold2);
+  padding:.75rem 1.25rem;border-radius:12px;z-index:600;font-size:.88rem;opacity:0;transform:translateY(14px);transition:.35s;pointer-events:none}
+#toast.on{opacity:1;transform:none}
+
+@media(max-width:760px){
+  :root{--side:0px}
+  #sidebar{transform:translateX(100%)}
+  body:not(.side-collapsed) #sidebar{transform:translateX(0);width:280px;box-shadow:-20px 0 60px rgba(0,0,0,.6)}
+  .wrap{padding:1.35rem 1.05rem 3.5rem}
+  .art-cols{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div id="top">
+  <div class="brand">نارولين <span>WORLD ANVIL · ARCHIVE</span></div>
+  <div id="topBtns">
+    <button class="vbtn" data-view="dashboard">لوحة القيادة</button>
+    <button class="vbtn" data-view="rel">🧬 الشجرة والعلاقات</button>
+    <button class="vbtn" data-view="map">الأتلس</button>
+    <button class="vbtn" data-view="timeline">الخط الزمني</button>
+    <button class="vbtn" data-view="langs">السحر واللغات</button>
+    <button class="vbtn" data-view="gov">الحوكمة</button>
+  </div>
+  <button id="searchBtn">🔍 بحث في الأرشيف <kbd>Ctrl</kbd><kbd>K</kbd></button>
+</div>
+
+<!-- ============ SIDEBAR TREE ============ -->
+<div id="sidebar">
+  <div class="world">
+    <div class="em">🏰</div>
+    <div><b>نارولين — أسطورة الدم الضائع</b><small>119 FILES · ACTIVE WORLD</small></div>
+  </div>
+  <div id="treeRoot"></div>
+  <button id="collapseSide">⇔ طيّ الشريط</button>
+</div>
+
+<!-- ============ MAIN ============ -->
+<div id="main">
+
+  <!-- DASHBOARD -->
+  <div class="view on" id="v-dashboard">
+    <div class="wrap">
+      <div class="dash-hero">
+        <img src="img/hero.jpg" alt="نارولين">
+        <div class="ov">
+          <h1>نارولين</h1>
+          <p>المملكة التي تُباع بالدم والدم يبقى. هذه وثائقُ عالمٍ حيّ — مصنَّفة، موثَّقة، ومفتوحة أمامك.</p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-c"><b>119</b><span>ملفاً موثَّقاً</span></div>
+        <div class="stat-c"><b>٤٥+</b><span>شخصية</span></div>
+        <div class="stat-c"><b>٨</b><span>ممالك وشعوب</span></div>
+        <div class="stat-c"><b>٦</b><span>أجيال بيولوجية</span></div>
+        <div class="stat-c"><b>٣٢٠–٣٤٠</b><span>عقد الحكاية</span></div>
+      </div>
+      <div class="dash-grid">
+        <div class="widget">
+          <div class="widget-h">📍 الأماكن المحورية <a class="more" onclick="go('map')">افتح الأتلس ←</a></div>
+          <div class="widget-b" id="dashPlaces"></div>
+        </div>
+        <div class="widget">
+          <div class="widget-h">👤 أحدث الشخصيات <a class="more" onclick="go('article:people')">كل الناس ←</a></div>
+          <div class="widget-b" id="dashPeople"></div>
+        </div>
+        <div class="widget" style="grid-column:1/-1">
+          <div class="widget-h">⏳ الخط الزمني <a class="more" onclick="go('timeline')">العرض الكامل ←</a></div>
+          <div class="widget-b"><div class="mini-tl" id="dashTL"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLE -->
+  <div class="view" id="v-article"><div class="wrap" id="articleWrap"></div></div>
+
+  <!-- MAP -->
+  <div class="view" id="v-map">
+    <div class="wrap">
+      <div class="crumb"><a onclick="go('dashboard')">نارولين</a> › الأتلس</div>
+      <h1 style="font-family:'Amiri',serif;color:var(--gold2);font-size:2.15rem;margin:.25rem 0 .45rem">الأتلس التفاعلي</h1>
+      <p style="color:var(--dim);margin-bottom:1.15rem">اضغط على أي دبوس — يفتح بطاقة المكان وزمن الوصول. الفرسخ = ٣ كم. النص هو المرجع المكاني.</p>
+      <div class="map-toggle">
+        <button class="mt-btn on" id="mtArt">الخريطة الفنية</button>
+        <button class="mt-btn" id="mtGrid">شبكة الإحداثيات</button>
+      </div>
+      <div class="map-shell">
+        <div class="map-canvas" id="mapCanvas">
+          <img id="mapImg" src="img/map-art.png" alt="خريطة نارولين">
+          <div class="map-scale">المقياس: مربع واحد = <b>20 فرسخاً</b> (60 كم)</div>
+        </div>
+        <div class="pin-panel" id="pinPanel">
+          <div class="pp-h"><h3>اختر موقعاً</h3><div class="epi">اضغط دبوساً على الخريطة</div></div>
+          <div class="pp-b"><p>كل دبوس مربوط ببطاقة موثَّقة في الأرشيف — مع زمن الوصول إليه من القلعة الحمراء.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="view" id="v-timeline">
+    <div class="wrap">
+      <div class="crumb"><a onclick="go('dashboard')">نارولين</a> › الخط الزمني</div>
+      <h1 style="font-family:'Amiri',serif;color:var(--gold2);font-size:2.15rem;margin:.25rem 0 .45rem">الخط الزمني — عقد الحكاية</h1>
+      <p style="color:var(--dim);margin-bottom:1.85rem">من ميلاد إيرا (~٣٢٠) إلى ما بعد البوابة (٣٤٠+). الزمن يُحصى بالوقت لا بالسنة.</p>
+      <div class="tl-full" id="tlFull"></div>
+    </div>
+  </div>
+
+  <!-- LANGS -->
+  <div class="view" id="v-langs">
+    <div class="wrap">
+      <div class="crumb"><a onclick="go('dashboard')">نارولين</a> › السحر واللغات</div>
+      <h1 style="font-family:'Amiri',serif;color:var(--gold2);font-size:2.15rem;margin:.25rem 0 .45rem">سبع كلمات وسبع طبقات</h1>
+      <p style="color:var(--dim);margin-bottom:1.65rem">اللغة الإيلارينية ليست لغة الأرستقراطية — بل هي اللغة الوحيدة التي تصف كل شيء وتنقص كل شيء.</p>
+      <div class="lang-grid">
+        <div class="lang-c"><div class="w">Vos</div><div class="m">النار</div><div class="o">الكلمة التي تُشعل</div></div>
+        <div class="lang-c"><div class="w">Siva</div><div class="m">النور</div><div class="o">الرؤية التي تكشف</div></div>
+        <div class="lang-c"><div class="w">Tema</div><div class="m">الأرض</div><div class="o">الأساس الذي يحمي</div></div>
+        <div class="lang-c"><div class="w">Myrael</div><div class="m">الضباب</div><div class="o">المعرفة الناقصة القوية</div></div>
+        <div class="lang-c"><div class="w">Lilen</div><div class="m">الظل</div><div class="o">القوة بلا هوية</div></div>
+        <div class="lang-c"><div class="w">Rien</div><div class="m">الماء/الذاكرة</div><div class="o">الذاكرة غير الموثوقة</div></div>
+        <div class="lang-c"><div class="w">Vae</div><div class="m">الرياح</div><div class="o">المستقبل غير المستقر</div></div>
+      </div>
+      <div class="gov-grid">
+        <div class="gov-c src"><span class="code">Ner'Vael</span><p>القديم: سحرة الظلال يستخدمونها بدل Siva — لا «يرون» بل «يمحون».</p></div>
+        <div class="gov-c des"><span class="code">Saelun</span><p>القديم: الصمت/الحقيقة. والصمت لا يطلب إذناً.</p></div>
+        <div class="gov-c ado"><span class="code">Veyrith</span><p>القديم: الزمن/الحجر. «Veyrith is not a time. Veyrith is a wound.»</p></div>
+        <div class="gov-c unk"><span class="code">الديغلوسيا</span><p>الطبقة العليا تكتب بثلاث والسفلى تنطق بست — والفجوة هي السياسة.</p></div>
+      </div>
+      <h2 style="color:var(--gold2);font-family:'Amiri',serif;margin:2.35rem 0 1.05rem">الأجيال الستة (~45 سنة)</h2>
+      <div class="stat-row">
+        <div class="stat-c"><b>G1</b><span>فالندور والبشرية</span></div>
+        <div class="stat-c"><b>G2</b><span>أولاد الثلاثة</span></div>
+        <div class="stat-c"><b>G3</b><span>أحفاد الثمانية</span></div>
+        <div class="stat-c"><b>G4</b><span>النورلين الهجائن</span></div>
+        <div class="stat-c"><b>G5</b><span>الورثة — الآرون</span></div>
+        <div class="stat-c"><b>G6</b><span>إيرا — الأخير</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOVERNANCE -->
+  <div class="view" id="v-gov">
+    <div class="wrap">
+      <div class="crumb"><a onclick="go('dashboard')">نارولين</a> › الحوكمة والفهرس</div>
+      <h1 style="font-family:'Amiri',serif;color:var(--gold2);font-size:2.15rem;margin:.25rem 0 .45rem">نظام الوثائق — ما لا تملكه أي منصة</h1>
+      <p style="color:var(--dim);margin-bottom:1.35rem">كل معلومة في هذا الأرشيف تحمل وسم حالتها — وهذا هو الفرق بين عالمٍ موثَّق وعالمٍ مُفترض.</p>
+      <div class="gov-grid">
+        <div class="gov-c src"><span class="code">[مصدر]</span><p>معلومة واردة من ملفات المصادر الأصلية — برقم الملف.</p></div>
+        <div class="gov-c des"><span class="code">[تصميم]</span><p>مقترح أرشيفي قابل للتعديل من الكاتب دون تبعات.</p></div>
+        <div class="gov-c ado"><span class="code">[معتمد]</span><p>قرار المؤلف — يعلو كل التفسيرات. الاقتباس = اعتماد.</p></div>
+        <div class="gov-c unk"><span class="code">[غير محسوم]</span><p>غموض مقصود يبقى غموضاً — لا نكذب ولا نخترع.</p></div>
+      </div>
+      <h2 style="color:var(--gold2);font-family:'Amiri',serif;margin:2.35rem 0 1.05rem">فهرس الأرشيف (119 ملفاً)</h2>
+      <div class="dash-grid" id="govIndex"></div>
+    </div>
+  <!-- RELATIONSHIPS -->
+  <div class="view" id="v-rel">
+    <div class="wrap" style="max-width:1280px">
+      <div class="crumb"><a onclick="go('dashboard')">نارولين</a> › الشجرة والعلاقات</div>
+      <h1 style="font-family:'Amiri',serif;color:var(--gold2);font-size:2.15rem;margin:.25rem 0 .45rem">الشجرة وخيوط الدم والحرب</h1>
+      <p style="color:var(--dim);margin-bottom:1.15rem">كل خيطٍ هنا معتمدٌ من الأرشيف: دمٌ أحمر، حِلْفٌ ذهبي، عداوةٌ داكنة، ووصايةٌ زرقاء. مرّر على أي شخصية لتُضاء خيوطها — وانقر لتفتح بطاقتها.</p>
+      <div class="rel-tabs">
+        <button class="mt-btn on" id="tabGraph">🕸️ خريطة العلاقات الذهنية</button>
+        <button class="mt-btn" id="tabFam">🌳 شجرة الدم (G1–G6)</button>
+        <button class="mt-btn" id="tabPortraits">🖼️ معرض الشخصيات</button>
+      </div>
+
+      <div id="relGraph">
+        <div class="graph-wrap" id="graphWrap"></div>
+        <div class="legend">
+          <div class="li"><div class="ln" style="background:#c05548"></div> عداوة / حرب</div>
+          <div class="li"><div class="ln" style="background:#c9a45c"></div> حِلْف / ودّ</div>
+          <div class="li"><div class="ln" style="background:#8e2f2f"></div> دم / عائلة</div>
+          <div class="li"><div class="ln" style="background:#7d93a6"></div> وصاية / تدريب</div>
+          <div class="li"><div class="ln" style="background:#5c5057"></div> خيط آخر</div>
+        </div>
+      </div>
+
+      <div id="relFam" style="display:none">
+        <div class="fam-cols" id="famCols"></div>
+        <div class="fam-svg">
+          <h3 style="color:var(--gold2);margin-bottom:.75rem">شجرة الهجناء الكاملة (الرسم المولَّد من 93)</h3>
+          <img src="img/fam-tree.svg" alt="شجرة عائلة الهجناء">
+        </div>
+      </div>
+
+      <div id="relPortraits" style="display:none">
+        <div class="pgrid2" id="portraitGrid"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ PALETTE ============ -->
+<div id="palette">
+  <div class="pal-box">
+    <input id="palInput" placeholder="ابحث في الأرشيف… (شخصية، مملكة، حدث، كلمة)" autocomplete="off">
+    <div class="pal-list" id="palList"></div>
+    <div class="pal-foot"><span>↑↓ للتنقل</span><span>Enter للفتح</span><span>Esc للإغلاق</span></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* =================== DATA =================== */
+const CATS=[
+ {id:'atlas',name:'الأتلس',icon:'🗺️',items:[
+   {id:'map',name:'الخريطة التفاعلية',icon:'📍',view:'map'},
+   {id:'n118',name:'118 — الممالك كأكنمة',icon:'📄',view:'article:kingdoms'},
+ ]},
+ {id:'kingdoms',name:'الممالك',icon:'🏰',items:[]},
+ {id:'people',name:'الناس',icon:'👤',items:[]},
+ {id:'history',name:'التاريخ',icon:'⏳',items:[
+   {id:'timeline',name:'الخط الزمني (320–340+)',icon:'🧵',view:'timeline'},
+   {id:'n97',name:'97 — الأحداث الخمسة الكبرى',icon:'📄',view:'article:events'},
+ ]},
+ {id:'magic',name:'السحر واللغات',icon:'✨',items:[
+   {id:'langs',name:'الكلمات السبع والديغلوسيا',icon:'📜',view:'langs'},
+   {id:'n99',name:'99 — النبوءات الثلاث',icon:'🔮',view:'article:prophecy'},
+ ]},
+ {id:'gov',name:'الحوكمة والمصادر',icon:'📚',items:[
+   {id:'govv',name:'نظام الوثائق والفهرس',icon:'⚖️',view:'gov'},
+ ]},
+];
+
+const K=[ // kingdoms
+{id:'kingdoms',cat:'kingdoms',name:'نارولين',epi:'المملكة الحمراء — عرش الدم',em:'🏰',img:'img/hero.jpg',
+ badge:'الأرض الحمراء',tags:['القلعة الحمراء','خط الملوك','بوابة القمر'],status:'موثّق',
+ fields:[['المَعْلَم','القلعة الحمراء'],['الإحداثية','(130, 100) فرسخ'],['النهر','إلڤارا'],['المصدر','21/55 + تصميم']],
+ body:`<p>القلعة الحمراء بين صخرتين حمراوين على نهر إلڤارا. أجراسُ النحاس وصفيرُ قطار خطِّ الملوك — أهم شريان في العالم (٤٠٠ كم إلى كايل في ٢–٣ أيام).</p>
+ <h2>الصوت والمَعْلَم</h2><p>البهو الأسود حيث وقعت المجزرة (٣٢٢)، وحديقةُ الملكة حيث تجلس ميرينا وتتفقد الورود، و«بوابة القمر البنفسجي» حيث تُكتب النهاية.</p>
+ <div class="secret-box"><b>السرّ:</b> الصخرتان تُصبِغان الحجر بلونٍ لا يزول — وكل «أحمر» في العالم مأخوذ منهما.</div>`,
+ quote:'المملكة التي تُباع بالدم والدم يبقى.',rel:['mirina','kyle','eira']},
+{id:'kingdoms',cat:'kingdoms',name:'ميرافيا',epi:'المملكة الكهنوتية — لا ملوك، الكاهنة الكبرى',em:'🌫️',img:'img/mist.jpg',
+ badge:'أرض الضباب',tags:['بحيرة الضباب','الكاهنة الكبرى','المرآة المكسورة'],status:'موثّق',
+ fields:[['المَعْلَم','بحيرة الضباب'],['الإحداثية','(275, 118) فرسخ'],['الحكم','الكاهنة الكبرى'],['المصدر','88 + تصميم']],
+ body:`<p>بحيرةٌ يعلوها الضباب أبداً. عليها المرآة المكسورة والمجلس الأعظم للميرافيين — وبأمرهم بُنيت أكاديمية الضباب السرّية (التأسيس −٥٠).</p>
+ <div class="secret-box"><b>السرّ:</b> سحرُ المدرسة كله لغة ميرافيا — وإيرا لا تُنطق تعويذاتها إلا بكلمة <b>Myrael</b>: معرفة غير مكتملة لكنها قوية.</div>`,
+ quote:'الضباب = معرفة غير مكتملة لكنها قوية.',rel:['seraphil','eira']},
+{id:'kingdoms',cat:'kingdoms',name:'ممالك الحديد السبعة',epi:'الأقزام — عشائر لا عروش',em:'⛏️',img:'img/iron.jpg',
+ badge:'الجبال السبع',tags:['مناجم إردان','العشائر','خط الرمال'],status:'موثّق',
+ fields:[['المَعْلَم','مناجم إردان'],['الإحداثية','(150, 85) فرسخ'],['الحكم','عشائر لا عروش'],['المصدر','112 شجر 7 + تصميم']],
+ body:`<p>الحديد هو العرش، والجبال لا تُشارَك. وفودُهم إلى القمة (٣٣٥) ومعادنهم تُغذّي القطار والبارود معاً.</p>
+ <div class="secret-box"><b>السرّ:</b> «لا نريد حكمكم… فقط اتركوا لنا الجبال» — والتحالف كله يقف على هذا الرفض.</div>`,
+ quote:'لا نريد حكمكم… فقط اتركوا لنا الجبال.',rel:['grund']},
+{id:'kingdoms',cat:'kingdoms',name:'أرض اللينيار',epi:'التلال التي لا تملكها — أرض الهجناء',em:'🌾',img:'img/hills.jpg',
+ badge:'التلال',tags:['نوريا','الطريق التلّي','الهجوم 334'],status:'موثّق',
+ fields:[['المَعْلَم','قرية لينيار العظيمة'],['الإحداثية','(215, 205) فرسخ'],['السكان','الهجناء (سلالة اللينيار)'],['المصدر','88 + تصميم']],
+ body:`<p>قرية لينيار العظيمة وحدود إيلندور وجبال كروما. نوريا حيث الخباز وقصّة القلادة (٣٢١)، وكروما حيث صديقة الطفولة. أسماء الشارع لا أسماء السجلات.</p>
+ <div class="secret-box"><b>السرّ:</b> اللينيار = سلالة الهجناء — وعيونهم الحادة هي ما كشف تاليرا أخيراً.</div>`,
+ quote:'الجيل الذي لم يملك الطريق.',rel:['eira','baker','taleera']},
+{id:'kingdoms',cat:'kingdoms',name:'النهر الهارب والأراضي الرمادية',epi:'نهرٌ ترك مجرىَه',em:'🏜️',img:'img/grey.jpg',
+ badge:'الأراضي الرمادية',tags:['درب الرماد','الجدار الغربي','المدن الرمادية'],status:'موثّق',
+ fields:[['السبب','السحر المفرط [79]'],['الجدار','الجدار الغربي'],['الخطر','الأعلى في الطرق'],['المصدر','79 + تصميم']],
+ body:`<p>الاستخدام المفرط للسحر غيّر وجه الأرض: النهر هجر مجرىَه، ومجراه القديم جفّ وصار مدناً رمادية. والجدار الغربي على الضفة — حيث «سقط أبي في معركة».</p>
+ <div class="secret-box"><b>السرّ:</b> الرمادُ ليس تراباً — إنه غبار الشبكة المحترقة زمن الهاوية.</div>`,
+ quote:'النهر لم يجرِ — بل هرب.',rel:['khardir']},
+{id:'kingdoms',cat:'kingdoms',name:'إيلندور',epi:'الأرض التي ترى — سحر الرؤية',em:'🌿',
+ badge:'الوديان',tags:['الدندريون','درب الضباب','أعالي كروما'],status:'موثّق',
+ fields:[['الشعوب','الدندريون/الخشبيون'],['السحر','الرؤية (69)'],['الخسارة','الساحل الغربي (108)'],['المصدر','88/59/68/108']],
+ body:`<p>الوديان وأحراج الدندريون وسفوح جبال إيريث حيث الخشبيون. لغتهم تُرى لا تُسمع. ودرب الضباب الجبلي الغابي ينقطع شتاءً. تفقد ساحلها الغربي نهائياً بعد القصف الثالث.</p>
+ <div class="secret-box"><b>السرّ:</b> «الدندريون عمود فقري حقيقي» — وحدودهم المفتوحة هي ما أنقذ الهجناء.</div>`,
+ quote:'العين التي ترى لا تحتاج لساناً.',rel:['eldoran','seraphil']},
+{id:'kingdoms',cat:'kingdoms',name:'فارميون',epi:'مملكة التوأم — الشمال الصامت',em:'⚖️',
+ badge:'السهول',tags:['آل زارفين','طريق السهول','الحياد'],status:'موثّق',
+ fields:[['البيت','آل زارفين'],['المَعْلَم','السهول الجوفاء'],['المصير','الحياد 339+ [113]'],['المصدر','112/113 + تصميم']],
+ body:`<p>السهول الجوفاء وطريق الحبوب. وحولها يُنسج التوأم فارمون وريهان. ملكها زارفين أبقى حياداً بعد ٣٣٩ — وابنه توامران كان طالباً مجهول النسب في الأكاديمية.</p>
+ <div class="secret-box"><b>السرّ:</b> «لم يبنِ أبي جسراً؛ بنيتُه أنا» — توامران يصير جسر الصلح.</div>`,
+ quote:'الحياد ليس جُبناً — إنه جسر لم يُبنَ بعد.',rel:['zarfan','tuamran']},
+{id:'kingdoms',cat:'kingdoms',name:'رعدان',epi:'الشمال الأبيض — أرض تذوب أسماؤها',em:'❄️',
+ badge:'الشمال',tags:['بيت جَلْمَدان','الثلجاء','تالسيان؟'],status:'موثّق',
+ fields:[['البيت','بيت جَلْمَدان [112]'],['الطقس','ثلج لا يذوب'],['الكتابة','أحرف تذوب فوراً'],['المصدر','112 شجر 5 + تصميم']],
+ body:`<p>ثلجٌ لا يذوب، وأرضٌ تُكتب أسماؤها بأحرف بيضاء تذوب فوراً. رالفور يكتب لملكة الجليد فيصل البريد مبتلاً. الثلجاء وحدها موثّقة — وكل ما سواها ثلجٌ أيضاً.</p>
+ <div class="secret-box"><b>السرّ:</b> القناع هو الاسم — والوجه الحامل ابنةُ بَرْدَان.</div>`,
+ quote:'تكتب أسماء الأموات وتقولها.',rel:['thalja','jalmadan']},
+{id:'kingdoms',cat:'kingdoms',name:'السلطنة المرجانية',epi:'الأعماق — الماء الذي يحاسب',em:'🪸',
+ badge:'الأعماق',tags:['مرجان','السلطة البيئية','التنافر مع الأقزام'],status:'موثّق',
+ fields:[['الحكم','السلطنة [112 شجر 8]'],['السكان','شبكات الماء'],['الصراع','الأقزام كارثة بيئية'],['المصدر','36/112 + تصميم']],
+ body:`<p>شبكات الماء والشعاب. السلطان ووليّا العهد. يرون الأقزام كارثة بيئية — «ما ينقذ طرفًا… يقتل الآخر». والبحر لا يوقّع معاهدات البرّ.</p>
+ <div class="secret-box"><b>السرّ:</b> صراعُهم البيئي مع الأقزام أعمق من حرب رالفور — ويبقى مفتوحاً بعد ٣٤٠.</div>`,
+ quote:'ما ينقذ طرفًا… يقتل الآخر.',rel:[]},
+{id:'kingdoms',cat:'kingdoms',name:'سوران',epi:'الحضارة التاسعة بلا عرش',em:'🌬️',
+ badge:'الشرق',tags:['مجلس الحكماء','Vae','خلف الثغرة'],status:'موثّق',
+ fields:[['الحكم','مجلس حكماء (69)'],['السحر','Vae-Shen — أثناء الحركة'],['المرسِل','شين فا-رين (115)'],['المصدر','69/115 + تصميم']],
+ body:`<p>شرقٌ تحكمه مجلس حكماء — لا ملوك ولا شجرة. فنُّها الوحيد من نوعه، وسحرها يولد أثناء الحركة (Vae-Shen). أرسلت شينَ فا-رين لأنها رأت ما تجمعه إيرا.</p>
+ <div class="secret-box"><b>السرّ:</b> «مثل هذه القوى تدمر أصحابها» — وهي الوحيدة التي حذّرت قبل الكارثة.</div>`,
+ quote:'مثل هذه القوى تدمر أصحابها.',rel:['shin']},
+];
+
+const P=[ // people
+{id:'eira',cat:'people',name:'إيرا لينيار',epi:'البطلة — الجيل السادس الهجين (~320)',em:'⭐',
+ tags:['G6','القلادة','الأكاديمية'],status:'موثّقة',fields:[['الجيل','G6 (~320)'],['العائلة','فاران وميثا'],['الأكاديمية','دفعة الشظية 333'],['المصادر','88/92/94/97']],
+ body:'<p>وُلدت في بلدةٍ ميتة وعُثر عليها في نوريا. أخوها †٣٢٢، وصديقة الطفولة †٣٣٤. دخلت الأكاديمية ٣٣٣ — «التي تجمع أصواتَ الطريق».</p><p>وراثة الدم عند البوابة (٣٣٩): «الورثة لا تُقاس بالدم وحده».</p>',
+ quote:'القلادة أخذتها من القافلة ولم يعد لها أثر. من أحضر الحجر؟',rel:['kyle','baker','mirina']},
+{id:'ralfur',cat:'people',name:'رالفور / فايندور',epi:'الخصم — مِلّاك «النقاء»',em:'🗡️',
+ tags:['الغاصب','السجل المزوّر'],status:'موثّق',fields:[['الاسم','شخصٌ واحد باسمين'],['السلاح','الطعن لا المواجهة'],['السجل','مزوَّر (88:158)'],['المصير','يُحاكَم حياً على العتبة 339']],
+ body:'<p>سجلُّه المزوَّر هو ما جعله «نقياً»، وسلاحه الطعن لا المواجهة. وُلد في الجسد نفسه الذي يُدين. ابنُه يُحاكَم على عتبة البوابة.</p>',
+ quote:'من يصنع النقاء بالزيف يستحق العتبة.',rel:['mirsad','taleera']},
+{id:'silmarya',cat:'people',name:'سيلماريا',epi:'الخالدة — العنصر الحي من الجيل الأول',em:'🏛️',
+ tags:['الجيل الأول','الهيكل الأبيض','الحجر'],status:'موثّقة',fields:[['المكان','الهيكل الأبيض'],['العمر','خالدة [88]'],['السبب','الحجر يوم التأسيس [ميل 117]'],['السرّ','أسرار إلثارون وحقيقة الدم']],
+ body:'<p>أرملة إلثارون في عزلة الهيكل الأبيض. لا تتكلم منذ عقود — جدرانها خطُّها. لمست الحجر يوم التأسيس فجمّدها الزمن — وهي الدليل الحيّ على أن سيرافيل محقة.</p>',
+ quote:'أخيراً.',rel:['seraphil','eira']},
+{id:'mirina',cat:'people',name:'ميرينا — Velkara',epi:'حاملة سلطة العرش — †334',em:'🌹',
+ tags:['Velkara','طقس القمر البنفسجي'],status:'موثّقة',fields:[['الاسم الكامل','Velkara Miraen Alor-el'],['اللقب','تُنازل (33)'],['المصير','†334 في الطقس'],['المصادر','88/33/114']],
+ body:'<p>أُسمِّيت «تُنازل» فاختارت الأحمر. تُقتل في «طقس القمر البنفسجي» الافتتاحي وهي تُتمّ الطقس — قوات رالفور تفتح الطقس بالنار.</p>',
+ quote:'العرش الحديدي يجلس على نار.',rel:['talin','eira']},
+{id:'talin',cat:'people',name:'تالين',epi:'«التي تجلس حيث الجوع» — رئيسة رسل ميرافيا',em:'🕊️',
+ tags:['الرسل','موسم الرسائل'],status:'موثّقة',fields:[['الصلة','ابنة أخت ميرينا'],['الدور','رئيسة رسل ميرافيا [معتمد 114]'],['المصير','تنجو'],['المصدر','88/114']],
+ body:'<p>كبرت على أطراف الذاكرة. تجلس في موسم الرسائل مع من لا رسائل لهم. وترأس الرسل بعد ٣٣٤ — وتنجو.</p>',
+ quote:'الذين لا رسائل لهم هم الأكثر صبراً على البشارة.',rel:['mirina','nera']},
+{id:'nera',cat:'people',name:'نيرا',epi:'«الرفّ الذي يمشي» — حارسة الخزانة',em:'🗄️',
+ tags:['الخزانة','الحجر'],status:'موثّقة',fields:[['العمر','~90 سنة في الخزانة'],['السرّ','تعرف جواب «من أحضر الحجر؟»'],['القرار','ولا تقوله [معتمد 114]'],['المصدر','88/114']],
+ body:'<p>تسعون سنة من السكون في قاع الخزانة. تعرف جواب «من أحضر الحجر؟»… ولا تقوله. صبرها ليس بساطة.</p>',
+ quote:'من يعرف الجواب لا يُسأل.',rel:['talin']},
+{id:'vilorya',cat:'people',name:'فيلوريا',epi:'«التي لا تُقنَع» — رئيسة الأكاديمية',em:'🔮',
+ tags:['الأكاديمية','النفي'],status:'موثّقة',fields:[['السحر','ما لا تراه العيون'],['النفي','رفض تسليم طالب [معتمد 114]'],['المصير','تبقى رئيسة بعد 339'],['المصدر','88/114']],
+ body:'<p>سحرُها هو ما لا تراه العيون. نُفيت لأنها رفضت تسليم طالب للتحقيق — ونفيها لم يكسرها. تبقى رئيسة بعد ٣٣٩.</p>',
+ quote:'لا أعطيكم طالباً لأستعيد عهداً.',rel:['eira','shayan']},
+{id:'baker',cat:'people',name:'الخباز',epi:'من نوريا — وليّ الأمر الأول',em:'🍞',
+ tags:['نوريا','القلادة','321'],status:'موثّق',fields:[['المكان','نوريا (~321)'],['الوديعة','إيرا + القلادة'],['الصنع','الخبز (88)'],['المصدر','88/94']],
+ body:'<p>الوالدان أودعا إيرا عنده (~٣٢١) والقلادة معها. فتح لها الأفران — فصنعت الحكاية. وحكمة الكأس: «الخبز لا يُقسم بالمزاج».</p>',
+ quote:'الخبز لا يُقسم بالمزاج.',rel:['eira','grund']},
+{id:'kyle',cat:'people',name:'الفارس كايل',epi:'الفارس الهجين — †332',em:'⚔️',
+ tags:['331','332','التوهج'],status:'موثّق',fields:[['العثور','331 (إيرا عمرها 10)'],['المصير','†332 — خطوات الدم'],['التوهج','أغصان من قبره 338'],['المصادر','88/94/97']],
+ body:'<p>الفارس الذي أخرج الأميرة من الأنقاض وحملها على ظهره. قُتل ٣٣٢ — وقبره أزهر أغصاناً في التوهج (٣٣٨). والمدينة كايل تحمل اسمه [ميل 118].</p>',
+ quote:'أنا من أحمقِ البلاد، لا من أبطالها.',rel:['eira','aron']},
+{id:'taleera',cat:'people',name:'تاليرا / أيلِس نورلين',epi:'المفتشة الحمراء — †333',em:'🎭',
+ tags:['333','سيلان','الجدار'],status:'موثّقة',fields:[['الوجه الحقيقي','أيلِس نورلين (108)'],['القبيلة','فرع نورلين منشق'],['المصير','†333 شاهدة على الجدار'],['الضحية','سِيلان']],
+ body:'<p>«المهمة أولاً». قُتلت شاهدةً على الجدار ٣٣٣، وضحيتها سِيلان. كذبة نسبها البوصلة التي قتلت.</p>',
+ quote:'المهمة أولاً.',rel:['ralfur','eira']},
+{id:'farin',cat:'people',name:'فارين ثورن',epi:'«سيّد الطريق» — إمبراطورية طريق الظل',em:'💰',
+ tags:['طريق الظل','الأسرار','115'],status:'موثّق',fields:[['الإمبراطورية','طريق الظل'],['المقتنيات','طعام/وثائق/هويات/ضوء'],['الضعف','«كل شيء له ثمن»'],['المصدر','40/115']],
+ body:'<p>طعام ووثائق مزيفة وهويات وسبائك ضوء. يبيع للطرفين — والجائع لا يسأل إن كان الخبز أخلاقياً. أرشيفه من الأسرار يخافه الملوك.</p>',
+ quote:'الجائع لا يسأل إن كان الخبز أخلاقياً.',rel:['mirsad']},
+{id:'eldoran',cat:'people',name:'إلدران موسروت',epi:'«حافظ الأغصان» — الخشبي',em:'🌲',
+ tags:['الخشبيون','رين-لورا','115'],status:'موثّق',fields:[['الشعب','الخشبيون (Sylvans)'],['الهدية','قوس رين-لورا'],['القاعدة','لا يصيب حين تغضب'],['المصدر','59/115']],
+ body:'<p>هدى إيرا قوس «رين-لورا» (Rien = الذاكرة) — القوس الذي لا يُصيب حين تغضب، ويصيب حين تهتدي. درسٌ لا سلاح.</p>',
+ quote:'الغضب يصيب دائماً — إلا الهدف.',rel:['eira']},
+{id:'shin',cat:'people',name:'شين فا-رين',epi:'«المعلّم السوراني»',em:'🌬️',
+ tags:['سوران','Vae-Shen','115'],status:'موثّق',fields:[['الحضارة','سوران الشرقية'],['التعويذة','Vae-Shen — أثناء الحركة'],['الإرسالية','335–336'],['المصدر','69/115']],
+ body:'<p>صاحب Vae-Shen. أرسله مجلس حكماء سوران لأنه رأى ما تجمعه إيرا: «ومثل هذه القوى تدمر أصحابها».</p>',
+ quote:'القوة التي تتحرك هي التي تنجو.',rel:['seraphil']},
+{id:'karvin',cat:'people',name:'كارفين داريث سولين',epi:'«مهندس العصر الجديد» — غير ساحر',em:'⚙️',
+ tags:['مرسوم الحد','الماكينات','115'],status:'موثّق',fields:[['الكارثة','منجم الـ14'],['الدور','حليف 338 ثم خصم 340+'],['المرسوم','«مرسوم الحد» — الطرف الثاني'],['المصدر','79/115']],
+ body:'<p>كارثة المنجم في الـ١٤ قتلت أباه وأخته. حليفٌ بجسوره وقطاراته ٣٣٨ — ثم صاحب «مرسوم الحد» بعينه: أخطر خصمٍ سياسي بعد التتويج.</p>',
+ quote:'القوة بلا محاسبة اسمها كارثة.',rel:['seraphil']},
+{id:'seraphil',cat:'people',name:'مي-نالو سيرافيل',epi:'«الصامتة الأولى» — مؤسِّسة أديرة الصمت',em:'🤫',
+ tags:['أديرة الصمت','الحجر','115'],status:'موثّقة',fields:[['الماضي','أعظم كاهنة ذاكرة'],['التأسيس','أديرة الصمت (108)'],['القاعدة','Lur-Om must sleep'],['الدم','G4 هجيني [معتمد 115]']],
+ body:'<p>رأت ذكرى كاملة خرجت من الحجر — فتخلت عن السحر وأسّست الأديرة، فسُرقت وظيفتها (خط الأيدي المكسورة). ولا تنظر في المرايا.</p>',
+ quote:'Lur-Om must sleep.',rel:['silmarya','eira','shin']},
+{id:'irithamon',cat:'people',name:'إيريثامون',epi:'الشاهد الأحمر — زعيم الكنيسة الحمراء',em:'⛪',
+ tags:['القِطرة','الوعد','117'],status:'موثّق',fields:[['الكرسي','القلعة الحمراء (105)'],['العقيدة','وعد لا عقاب'],['السرّ','القِطرة لن تأتي'],['المصير','يختار إيرا 339 [معتمد 117]']],
+ body:'<p>ثوبه لا يُغسل قط. يعلم أن القِطرة لن تأتي — رفات العهد قطرةٌ من دم إيريثال في كأس. وفي ٣٣٩ يقول: «الوعد لا يسأل عن المزاج».</p>',
+ quote:'الوعد لا يسأل عن المزاج.',rel:['eira']},
+{id:'mirsad',cat:'people',name:'مرصاد',epi:'الظل الأول — مدير ديوان الظلال',em:'🕶️',
+ tags:['السجل المزوّر','اللون الأسود','117'],status:'موثّق',fields:[['الاسم','لا اسم — أسماء قتيل'],['الصنعة','السجل المزوَّر لرالفور'],['الانشقاق','اللونان 334'],['المصير','†339 — الملف الأبيض ينجو']],
+ body:'<p>بلا اسم — كل وثائقه أسماء قتيل. هو صاحب السجل الذي جعل رالفور «نقياً»، وأصابعُه محبّرة بالتواريخ. †٣٣٩ — والملف الأبيض ينجو.</p>',
+ quote:'صاروا الآن أبرياء.',rel:['ralfur','farin']},
+{id:'aron',cat:'people',name:'آرون',epi:'الملك الورثة — المقاوِم الخفيّ',em:'👑',
+ tags:['المقاومة','كايل','113'],status:'موثّق',fields:[['النسب','حفيد إيريثال [112]'],['الدور','المقاوِم الخفيّ [معتمد 113]'],['إرسل','كايل إلى نداء الورثة'],['الاسم','إلثارون = اسم موروث [محسوم]']],
+ body:'<p>أرسل كايل إلى نداء الورثة وكان خفيّاً في صفوف المقاومة. ابنُه يُحاكَم على العتبة.</p>',
+ quote:'الورثة لا تُقاس بالدم وحده.',rel:['kyle','ralfur']},
+{id:'zarfan',cat:'people',name:'الملك زارفين',epi:'فارميون — حامي الحياد',em:'🕊️',
+ tags:['الحياد','توامران','113'],status:'موثّق',fields:[['المملكة','فارميون'],['الثمن','وظائف لا تاج [معتمد 113]'],['ابنه','توامران في الأكاديمية'],['المصير','حياد بعد 339']],
+ body:'<p>دفع ثمن الحياد بوظائف لا بتاج. أبقى ابنه توامران في الأكاديمية بلا نسب — لا أحد يعلم. والقلب يعرف.</p>',
+ quote:'الحياد ليس جُبناً.',rel:['tuamran']},
+{id:'jalmadan',cat:'people',name:'جَلْمَدان',epi:'الشمال — «الوجوه المتشابهة»',em:'🧊',
+ tags:['الشمال','الرمل','113'],status:'موثّق',fields:[['المملكة','رعدان (الشمال)'],['الطعنة','بالرمل (رالفور)'],['المصير','يُبقيه التحالف حياً مكسوراً'],['الأسرار','يعرف أين ورثتُه']],
+ body:'<p>يُبقيه التحالف حياً مكسوراً لأنه يعرف أين ورثتُه. أُعدم بَرْدَان لأنه آوى عائلات هجينة.</p>',
+ quote:'أنا أعرف أين دُفنت.',
+ rel:['thalja']},
+{id:'thalja',cat:'people',name:'الثلجاء',epi:'الشمال — «التي تكتب أسماء الأموات»',em:'❄️',
+ tags:['القناع','الاسم','113'],status:'موثّقة',fields:[['القاعدة','القناع هو الاسم [معتمد 113]'],['الوجه','ابنة بَرْدَان'],['الصوت','يسبق أقدامها'],['الوظيفة','تكتب أسماء الأموات']],
+ body:'<p>القناع هو الاسم — والوجه الحامل ابنةُ بَرْدَان. لا تُزال. وصوتها العالٍ يسبق أقدامها: تكتب أسماء الأموات وتقولها.</p>',
+ quote:'القناع هو الاسم.',rel:['jalmadan']},
+{id:'sadim',cat:'people',name:'سَديم',epi:'دفعة الشظية — «المرقاة الفارغة»',em:'🗺️',
+ tags:['الدفعة','الأديرة','338'],status:'موثّق',fields:[['الاسم','اسم شارع (مقعد ظل)'],['المهارة','يرسم خرائط المدرسة'],['المصير','يُأخذ للأديرة 338'],['القاعدة','لا يعود — ورقة واحدة [معتمد 116]']],
+ body:'<p>الأخ البديل الذي يرسم خرائط المدرسة على مرقاته. يُؤخذ للأديرة ليلةً في ٣٣٨ — وفي العدّ الصباحي لا يجيب اسمه.</p>',
+ quote:'المرقاة الفارغة تقول كل شيء.',rel:['eira']},
+{id:'sada',cat:'people',name:'الصدى',epi:'دفعة الشظية — المُبلِّغ المُكرَه',em:'📨',
+ tags:['الديوان','العفو','339'],status:'موثّق',fields:[['الاسم','مسجَّل مزوَّر'],['الإكراه','عائلته رهينة'],['العفو','إيرا تعفو 337 [معتمد 116]'],['المصير','†339 — يحميها بالسهم']],
+ body:'<p>يُبلِّغ الديوان إكراهاً وعائلته رهينة، ويصنع من الكذب صغيراً لا يقتل أحداً. تكتشفه إيرا فتعفو — فيقف بينها وبين سهمٍ في ٣٣٩.</p>',
+ quote:'لم أخُنْ أحداً. كنتُ أُنقذ أربعة بثلاثة أكاذيب.',rel:['eira','mirsad']},
+{id:'tuamran',cat:'people',name:'توامران',epi:'دفعة الشظية — الأمير بلا نسب',em:'👑',
+ tags:['فارميون','جسر الصلح','116'],status:'موثّق',fields:[['النسب','ابن زارفين [معتمد 113]'],['المدرسة','بلا نسب — لا أحد يعلم'],['المصير','ينجو — جسر الصلح [معتمد 116]'],['الصورة','الشوكة تُوضع بهدوء']],
+ body:'<p>ابن زارفين بين أطفال المدرسة. لا أحد يعلم أنه ابن مملكةٍ أعلنت تأييد الغاصب — وهو يعرف. ينجو ليصير جسر الصلح.</p>',
+ quote:'لم يبنِ أبي جسراً؛ بنيتُه أنا.',rel:['zarfan']},
+{id:'orris',cat:'people',name:'أوريس فلاكورن',epi:'المؤسِّس — أكاديمية الضباب (−50)',em:'🎓',
+ tags:['التأسيس','معاهدة الصمت'],status:'موثّق',fields:[['التأسيس','−50 على الصخور المتشظية'],['الرصد','الهاوية الكبرى قبل قرنين'],['المديح','أطول من تاريخه'],['المصدر','88/109']],
+ body:'<p>بناها على الصخور المتشظية سرّاً. وهو من رصد الهاوية الكبرى قبل قرنين.</p>',
+ quote:'السرّ أولاً — ثم الحجر.',rel:[]},
+{id:'shayan',cat:'people',name:'شايان',epi:'المدرِّبة — الغرفة 12',em:'🚪',
+ tags:['الغرفة 12','التصديق'],status:'موثّقة',fields:[['الغرفة','الغرفة 12 = امتحان المصير'],['التصديق','شرّعت إيرا (ع.م 131)'],['المصدر','88/104']],
+ body:'<p>«الغرفة 12 هي امتحان المصير». هي من شرّعت إيرا — وتعليمها حَدٌّ لا قصّة.</p>',
+ quote:'الغرفة 12 هي امتحان المصير.',rel:['eira','vilorya']},
+{id:'heimin',cat:'people',name:'هيمين',epi:'مُدرِّب إيرا',em:'🛡️',
+ tags:['التدريب','ممرّات الحديد'],status:'موثّق',fields:[['التدريب','الضوء الأزرق وحركات الظهر'],['المكان','ممرّات الحديد'],['الشرب','السكون المسكوب احتياطاً'],['المصدر','88/109']],
+ body:'<p>الضوء الأزرق وحركات الظهر تُحذَّر لا تُغفر. ويشرب السكون المسكوب في ممرّات الحديد — احتياطاً لا نشوة.</p>',
+ quote:'الضوء الأزرق لا يغتفر.',rel:['eira']},
+{id:'grund',cat:'people',name:'غروند خايرفاير',epi:'القزم الهجين — من نوريا',em:'🍳',
+ tags:['النورلين','القزم','الخبز'],status:'موثّق',fields:[['العمل','طاهٍ عند الخباز'],['النسب','جدُّه من ممالك الحديد'],['الحكمة','المطر قبل الرعد'],['المصدر','88/112']],
+ body:'<p>يعمل طاهياً عند الخباز. جدُّه من ممالك الحديد. ويعرف ما لا يعرفه الحفّاظ: أن المطر في نوريا يأتي قبل الرعد.</p>',
+ quote:'المطر في نوريا يأتي قبل الرعد.',rel:['baker']},
+{id:'survivor',cat:'people',name:'الناجية (ع.م 302)',epi:'الكنيسة الحمراء — «بمولود»',em:'👶',
+ tags:['الكنيسة','302','المولود'],status:'موثّقة',fields:[['العمر','17 (ع.م 302)'],['المولود','في يديها'],['الموضع','فرع G5–G6 متناثر'],['المصدر','96/105']],
+ body:'<p>الناجية الوحيدة من مجزرة الكنيسة. وبين يديها مولود — أو مولودٌ سينهض.</p>',
+ quote:'النار تركت فتاةً لا أكثر.',rel:['irithamon']},
+];
+
+const TL=[
+ {y:'~٣٢٠',t:'ميلاد إيرا',d:'الجيل السادس الهجين. في بلدةٍ ميتة قرب النهر. والداها: فاران وميثا.'},
+ {y:'٣٢١',t:'الخباز والقلادة',d:'الوالدان عند خباز نوريا. القلادة معها — وإيرا تتذكّر الخبز لا الحرب.'},
+ {y:'٣٢٢',t:'المجزرة والبسم',d:'التطبيع ثم القتل. أخو إيرا †. البهو الأسود. إلثارون اسمٌ موروث لا أثر له.',m:1},
+ {y:'٣٣١',t:'كايل يعثر عليها',d:'عمرها ١٠. الفارس الهجين يحملها على ظهره. ووالداها أُعدما في الأكاديمية.'},
+ {y:'٣٣٢',t:'خطوات الدم ومقتل كايل',d:'«سياسي يقتحم لغة الجسد». وقبرُ كايل سيزهر بعد ست.',m:1},
+ {y:'٣٣٣',t:'دفعة الشظية',d:'إيرا تدخل أكاديمية الضباب. ومقتل تاليرا (أيلِس) شاهدةً على الجدار.'},
+ {y:'٣٣٤',t:'القمر البنفسجي',d:'«طقس القمر البنفسجي» — مقتل ميرينا (Velkara). والهجوم على نوريا. وانشقاق ديوان الظلال — فتغرس إيرا شبكتها.',m:1},
+ {y:'٣٣٥',t:'القمة',d:'وافدو الأقزام والأعماق واللينيار. وشين فا-رين يصل ٣٣٥–٣٣٦.'},
+ {y:'٣٣٧',t:'ممرّات الحديد',d:'الدفعة تحمل «شظيفة الحديد» — واسمُها يُولد مزدوج المعنى. ومرصاد يُنكشف.'},
+ {y:'٣٣٨',t:'التوهج والحرب',d:'أغصان الشجرة تنبت من قبر كايل. وسَديم يُأخذ للأديرة. والتوهج يفتح الحرب.',m:1},
+ {y:'٣٣٩',t:'البوابة',d:'المعركة الأخيرة عند بوابة القمر البنفسجي. ورالفور يُحاكَم حياً على العتبة.',m:1},
+ {y:'٣٤٠+',t:'ما بعد',d:'التحالف ووثيقة الظل. ومرصاد †. وكارفين يصير «مرسوم الحد» — الخصم القادم.'},
+];
+
+const PINS=[
+ {x:130,y:100,name:'القلعة الحمراء',epi:'ناريلان — عرش نارولين',travel:[['كايل','٧ أيام خيلاً'],['إردان','٢ يوم'],['المدن الرمادية','٤ أيام'],['فارميون','٥ أيام']],ref:'kingdoms',desc:'بين صخرتين حمراوين على نهر إلڤارا. خط الملوك يمتد منها إلى كايل.'},
+ {x:210,y:170,name:'كايل',epi:'عاصمة إيرينيا',travel:[['القلعة الحمراء','٧ أيام'],['ميرافيا','٦ أيام'],['لينيار','٣ أيام']],ref:'kingdoms',desc:'قلب النهر والتجارة. الفارس كايل يحمل اسمها [ميل 118].'},
+ {x:275,y:118,name:'ميرافيا',epi:'بحيرة الضباب',travel:[['القلعة الحمراء','١٢ يوم'],['كايل','٦ أيام'],['لينيار','٧ أيام']],ref:'kingdoms',desc:'الأكاديمية السرّية والمرآة المكسورة والمجلس الأعظم للميرافيين.'},
+ {x:215,y:205,name:'قرية لينيار',epi:'مركز الهجناء',travel:[['كايل','٣ أيام'],['القلعة الحمراء','١٠ أيام']],ref:'kingdoms',desc:'التلال التي لا تملكها — وطريق التلال يقود إليها.'},
+ {x:150,y:85,name:'مناجم إردان',epi:'خط الرمال',travel:[['القلعة الحمراء','١٢ ساعة قطار']],ref:'kingdoms',desc:'حديد ممالك القزم السبع — وأعطال خط الرمال المتكررة.'},
+ {x:85,y:95,name:'المدن الرمادية',epi:'درب الرماد',travel:[['القلعة الحمراء','٤ أيام'],['الجدار الغربي','٤ أيام']],ref:'kingdoms',desc:'الأراضي التي اتسعت بسبب الطقوس — الرماد يبطئ القوافل.'},
+ {x:55,y:120,name:'الجدار الغربي',epi:'ضفة النهر الهارب',travel:[['المدن الرمادية','٤ أيام']],ref:'kingdoms',desc:'«سقط أبي في معركة على الجدار الغربي» — حيث هاجر النهر.'},
+ {x:175,y:35,name:'فارميون',epi:'مملكة التوأم',travel:[['القلعة الحمراء','٥ أيام']],ref:'kingdoms',desc:'السهول الجوفاء وطريق الحبوب — وحيادٌ مدفوع الثمن.'},
+];
+
+/* =================== TREE =================== */
+const treeRoot=document.getElementById('treeRoot');
+function buildTree(){
+  treeRoot.innerHTML='';
+  // kingdoms & people items from data
+  CATS.forEach(cat=>{
+    if(cat.id==='kingdoms') cat.items=K.map(k=>({id:k.name,name:k.name,icon:k.em,view:'article:'+k.name}));
+    if(cat.id==='people'){
+      const groups={'الدم والعائلة':['eira','baker','kyle','grund'],'الملوك والورثة':['aron','zarfan','jalmadan','thalja'],'الوجوه النسائية':['mirina','talin','nera','vilorya'],'الأصوات الخمسة':['farin','eldoran','shin','karvin','seraphil'],'الدفعة والمعاصرون':['sadim','sada','tuamran','shayan','heimin'],'الأعداء والظلال':['ralfur','taleera','mirsad','irithamon','silmarya','survivor','orris']};
+      cat.items=[];
+      Object.entries(groups).forEach(([g,ids])=>{
+        cat.items.push({group:g,items:ids.map(id=>{const p=P.find(x=>x.id===id);return {id:p.id,name:p.name,icon:p.em,view:'article:'+p.id}})});
+      });
+    }
+    const wrap=document.createElement('div');wrap.className='tree-cat';
+    wrap.innerHTML=`<div class="cat-h"><span>${cat.icon}</span><span>${cat.name}</span><span class="caret">◀</span></div>`;
+    const items=document.createElement('div');items.className='tree-items';
+    (cat.items||[]).forEach(it=>{
+      if(it.group){
+        const g=document.createElement('div');g.className='tree-cat';
+        g.innerHTML=`<div class="cat-h" style="font-size:.84rem;font-weight:600;color:var(--dim)"><span>${it.group}</span><span class="caret">◀</span></div>`;
+        const gi=document.createElement('div');gi.className='tree-items';
+        it.items.forEach(sub=>gi.appendChild(treeItem(sub)));
+        g.appendChild(gi);
+        g.querySelector('.cat-h').addEventListener('click',()=>g.classList.toggle('closed'));
+        items.appendChild(g);
+      }else items.appendChild(treeItem(it));
+    });
+    wrap.appendChild(items);
+    wrap.querySelector('.cat-h').addEventListener('click',()=>wrap.classList.toggle('closed'));
+    treeRoot.appendChild(wrap);
+  });
+}
+function treeItem(it){
+  const d=document.createElement('div');d.className='tree-item';d.dataset.view=it.view;
+  d.innerHTML=`<span class="dot"></span><span>${it.icon||''} ${it.name}</span>`;
+  d.addEventListener('click',()=>{go(it.view);markActive(it.view)});
+  return d;
+}
+function markActive(view){
+  document.querySelectorAll('.tree-item').forEach(t=>t.classList.toggle('active',t.dataset.view===view));
+}
+buildTree();
+
+/* =================== ROUTER =================== */
+function go(view){
+  if(!view)return;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.vbtn').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+  if(view.startsWith('article:')){
+    const id=view.slice(8);
+    renderArticle(id);
+    document.getElementById('v-article').classList.add('on');
+    markActive(view);
+  }else{
+    document.getElementById('v-'+view)?.classList.add('on');
+    markActive(view);
+    if(view==='map')renderMap();
+    if(view==='timeline')renderTimeline();
+    if(view==='gov')renderGov();
+    if(view==='dashboard')renderDash();
+    if(view==='rel')renderRel();
+  }
+  document.getElementById('main').scrollTop=0;
+}
+document.querySelectorAll('.vbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+
+/* =================== DASHBOARD =================== */
+function renderDash(){
+  const dp=document.getElementById('dashPlaces');
+  dp.innerHTML=K.slice(0,5).map(k=>`<div class="wlist-item" onclick="go('article:${k.name}')"><div class="ic">${k.em}</div><div><b>${k.name}</b><span>${k.epi}</span></div></div>`).join('');
+  const dpp=document.getElementById('dashPeople');
+  dpp.innerHTML=['eira','ralfur','silmarya','seraphil','karvin','mirina'].map(id=>{const p=P.find(x=>x.id===id);
+    return `<div class="wlist-item" onclick="go('article:${id}')"><div class="ic" style="overflow:hidden">${pic(p,id)}</div><div><b>${p.name}</b><span>${p.epi}</span></div></div>`}).join('');
+  const dt=document.getElementById('dashTL');
+  dt.innerHTML=TL.map((e,i)=>`<div class="m" onclick="go('timeline')"><div class="y">${e.y}</div><p>${e.t}</p></div>`).join('');
+}
+
+/* =================== ARTICLE =================== */
+function findEntity(id){return K.find(k=>k.name===id)||P.find(p=>p.id===id)||null}
+function renderArticle(id){
+  const e=findEntity(id);
+  const wrap=document.getElementById('articleWrap');
+  if(!e){wrap.innerHTML='<p>المقالة غير موجودة.</p>';return}
+  const catName=e.cat==='kingdoms'?'الممالك':'الناس';
+  const img=(e.img)?`<img src="${e.img}" alt="${e.name}">`:(e.cat==='people'&&PORTRAITS.has(e.id)?`<img src="img/p/${e.id}.jpg" alt="${e.name}">`:'');
+  const chips=(e.tags||[]).map(t=>`<span class="chip gold">${t}</span>`).join('')+`<span class="chip green">✓ ${e.status||'موثّق'}</span>`;
+  const fields=(e.fields||[]).map(f=>`<div class="ib-row"><span class="k">${f[0]}</span><span class="v">${f[1]}</span></div>`).join('');
+  const rels=(e.rel||[]).map(rid=>{const r=findEntity(rid)||P.find(p=>p.id===rid);if(!r)return '';
+    return `<div class="rel-item" onclick="go('article:${r.id||r.name}')"><div class="em">${r.em}</div><div>${r.name}<span>${r.epi}</span></div></div>`}).join('');
+  wrap.innerHTML=`
+   <div class="crumb"><a onclick="go('dashboard')">نارولين</a> › <a onclick="go('article:${e.cat==='kingdoms'?'kingdoms':'people'}')">${catName}</a> › ${e.name}</div>
+   <div class="art-head">${img}<div class="ov"><h1>${e.name}</h1><div class="epi">${e.epi||''}</div><div class="chip-row">${chips}</div></div></div>
+   <div class="art-cols">
+     <div>
+       <div class="art-body">${e.body||''}</div>
+       ${e.quote?`<div class="quote-box">${e.quote}</div>`:''}
+       <div class="src-box"><h4>📚 المصادر والقرارات</h4>
+         <p>الحالة: <b style="color:#7dbb8c">${e.status||'موثّق'}</b> · التصنيف: ${catName} · الوثيقة ضمن أرشيف نارولين (119 ملفاً).</p>
+         <p>كل معلومة تحمل وسمها: [مصدر] وارد · [تصميم] مقترح · [معتمد] قرار مؤلف · [غير محسوم] غموض مقصود.</p>
+       </div>
+     </div>
+     <div class="info-box">
+       ${e.img?`<div class="ib-img"><img src="${e.img}" alt=""></div>`:(e.cat==='people'&&PORTRAITS.has(e.id)?`<div class="ib-img"><img src="img/p/${e.id}.jpg" alt=""></div>`:'')}
+       <div class="ib-title">بطاقة المعلومات</div>
+       <div class="ib-rows">${fields}</div>
+       ${rels?`<div class="ib-sec">الروابط والعلاقات</div><div class="rel-list">${rels}</div>`:''}
+     </div>
+   </div>`;
+  // category index pages
+  if(id==='kingdoms'||id==='people'){
+    const list=id==='kingdoms'?K:P;
+    wrap.innerHTML+=`<h2 style="color:var(--gold2);font-family:'Amiri',serif;margin:2.15rem 0 1rem">فهرس ${catName}</h2>
+    <div class="stat-row" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+    ${list.map(x=>`<div class="stat-c" style="cursor:pointer;text-align:right" onclick="go('article:${x.id||x.name}')"><b style="font-size:1.15rem">${x.em} ${x.name}</b><span>${x.epi}</span></div>`).join('')}</div>`;
+  }
+}
+
+/* =================== MAP =================== */
+const mapCanvas=document.getElementById('mapCanvas');
+function renderMap(){
+  // pins already static in DOM? build once
+  if(mapCanvas.querySelector('.pin'))return;
+  PINS.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='pin';
+    d.style.right=(p.x/320*100)+'%';d.style.top=((240-p.y)/240*100)+'%';
+    d.innerHTML=`<div class="p-dot"></div><div class="p-lbl">${p.name}</div>`;
+    d.addEventListener('click',()=>selectPin(i));
+    mapCanvas.appendChild(d);
+  });
+}
+function selectPin(i){
+  const p=PINS[i];
+  mapCanvas.querySelectorAll('.pin').forEach((el,j)=>el.classList.toggle('on',j===i));
+  const panel=document.getElementById('pinPanel');
+  panel.innerHTML=`
+    <div class="pp-h"><h3>${p.name}</h3><div class="epi">${p.epi}</div></div>
+    <div class="pp-b">
+      <p>${p.desc}</p>
+      <table class="travel-t"><tr><th>الوجهة</th><th>الوصول</th></tr>
+      ${p.travel.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td></tr>`).join('')}</table>
+      <button class="mt-btn on" style="margin-top:1rem;width:100%" onclick="go('article:${p.ref}')">افتح بطاقة المملكة ←</button>
+    </div>`;
+}
+document.getElementById('mtArt').addEventListener('click',function(){
+  this.classList.add('on');document.getElementById('mtGrid').classList.remove('on');
+  document.getElementById('mapImg').src='img/map-art.png';
+});
+document.getElementById('mtGrid').addEventListener('click',function(){
+  this.classList.add('on');document.getElementById('mtArt').classList.remove('on');
+  document.getElementById('mapImg').src='img/map-grid.svg';
+});
+
+/* =================== TIMELINE =================== */
+function renderTimeline(){
+  document.getElementById('tlFull').innerHTML=TL.map(e=>
+   `<div class="tl-row${e.m?' major':''}"><div class="tl-y">${e.y}</div><h4>${e.t}</h4><p>${e.d}</p></div>`).join('');
+}
+
+/* =================== GOV =================== */
+function renderGov(){
+  const idx=[
+   {t:'🗺️ الأتلس',l:['خريطة نارولين — الإحداثيات والطرق','118 — الممالك كأكنمة','109–111 — الأكاديمية']},
+   {t:'👤 الناس',l:['93 + 112 — الشجران','103–105 — الأعداء والكنيسة','113–117 — الملوك/النساء/الأصوات/الدفعة']},
+   {t:'🏛️ المؤسسات',l:['98 — دليل القوى','101/102 — الشظايا والأجهزة','108 — أديرة الصمت']},
+   {t:'⏳ التاريخ',l:['91/92 — الخط والأجيال','97 — الأحداث الخمسة']},
+   {t:'✨ السحر واللغات',l:['95/100 — الهاوية والشبكة','99 — النبوءات','106/107 — المعايرة وVos/Vae']},
+   {t:'📚 المصادر',l:['google_drive/ — 116 ملفاً','119 — المنظومة والفهرس','مراجعة الاتساق']},
+  ];
+  document.getElementById('govIndex').innerHTML=idx.map(x=>
+   `<div class="widget"><div class="widget-h">${x.t}</div><div class="widget-b">${x.l.map(i=>`<div style="padding:.42rem 0;border-bottom:1px dashed rgba(56,43,46,.6);font-size:.9rem">${i}</div>`).join('')}</div></div>`).join('');
+}
+
+/* =================== PORTRAITS =================== */
+const PORTRAITS=new Set(['eira','ralfur','silmarya','mirina','kyle','baker','taleera','seraphil','farin','eldoran']);
+function pic(ent,id){ // returns HTML for avatar box (class p-av sized by container)
+  const pid=id||(ent.id||'');
+  if(ent.img&&ent.cat!=='people')return `<img class="avatar" src="${ent.img}" alt="">`;
+  if(PORTRAITS.has(pid))return `<img class="avatar" src="img/p/${pid}.jpg" alt="${ent.name||''}">`;
+  const letter=(ent.name||'؟').trim()[0];
+  return `<div class="mono">${letter}</div>`;
+}
+
+/* =================== REL GRAPH =================== */
+const GN=[ // id, x, y, big
+ ['eira',560,460,1],['ralfur',910,460,1],
+ ['kyle',330,255],['baker',300,460],['mirina',560,210],['seraphil',775,255],['silmarya',775,665],['vilorya',430,665],
+ ['talin',405,120],['nera',690,110],['shayan',300,665],['heimin',175,565],['sadim',430,800],['sada',575,835],['tuamran',720,800],
+ ['farin',150,300],['eldoran',150,160],['shin',1085,160],['karvin',1105,300],['irithamon',1105,620],['mirsad',1130,460],['taleera',1005,755],
+ ['aron',935,230],['zarfan',860,835],['jalmadan',935,110],['thalja',795,75],['silmarya2',0,0],['grund',175,730],['orris',560,60],['survivor',1245,720]
+].filter(n=>n[0]!=='silmarya2');
+const GE=[ // a,b,type,label
+ ['eira','ralfur','red','حرب الرموز'],['eira','kyle','gold','حارس ووصي'],['eira','baker','gold','الوديعة 321'],
+ ['eira','mirina','grey','الورثة والعرش'],['eira','vilorya','mist','المدرسة'],['eira','seraphil','mist','الذاكرة'],
+ ['eira','silmarya','mist','G6 × G1'],['eira','shayan','mist','التصديق'],['eira','heimin','mist','التدريب'],
+ ['eira','sadim','gold','الدفعة'],['eira','sada','gold','العفو ثم الكفارة'],['eira','tuamran','gold','جسر الصلح'],
+ ['eira','irithamon','gold','يختارها 339'],['eira','karvin','mixed','338 حليف ← 340 خصم'],['eira','eldoran','gold','هدية رين-لورا'],
+ ['eira','shin','mist','التحذير'],['eira','farin','grey','المفاوضات'],['eira','taleera','red','كشفها'],
+ ['kyle','aron','gold','أرسله آرون'],['aron','ralfur','red','الورثة والمقاومة'],
+ ['ralfur','mirsad','mist','اليد — السجل المزوَّر'],['ralfur','taleera','mist','المفتشة'],['ralfur','jalmadan','red','الطعنة بالرمل'],
+ ['ralfur','zarfan','grey','الحياد مقابل التاج'],['ralfur','silmarya','grey','شرعيةٌ يُبقيها'],
+ ['mirsad','sada','red','الإكراه'],['mirina','talin','blood','ابنة أختها'],['mirina','nera','mist','الخزانة'],
+ ['zarfan','tuamran','blood','الأب والابن'],['jalmadan','thalja','blood','العم وابنة بَرْدَان'],
+ ['seraphil','silmarya','mist','الدليل الحيّ للحجر'],['seraphil','irithamon','red','الديرة × الكنيسة'],['seraphil','shin','grey','يعرفها'],
+ ['baker','grund','mist','المخبز'],['irithamon','survivor','mist','الكنيسة'],['orris','eira','mist','المؤسس'],['mirina','talin','blood','']
+];
+const TC={red:'#c05548',gold:'#c9a45c',blood:'#8e2f2f',mist:'#7d93a6',grey:'#5c5057',mixed:'#c9a45c'};
+function renderRel(){
+  const wrap=document.getElementById('graphWrap');
+  if(wrap.dataset.done)return;
+  wrap.dataset.done='1';
+  const pos=Object.fromEntries(GN.map(n=>[n[0],{x:n[1],y:n[2],big:n[3]}]));
+  const byId=id=>P.find(p=>p.id===id)||K.find(k=>k.name===id)||{name:id,em:'❔'};
+  let edges='',nodes='',labels='';
+  const drawn=new Set();
+  GE.forEach(([a,b,t,lbl])=>{
+    const key=a<b?a+'|'+b:b+'|'+a;
+    if(drawn.has(key)&&!lbl)return; drawn.add(key);
+    const A=pos[a],B=pos[b];if(!A||!B)return;
+    const mx=(A.x+B.x)/2, my=(A.y+B.y)/2 - Math.abs(A.x-B.x)*0.14 - 30;
+    const dash=t==='red'?'stroke-dasharray="10 7"':t==='mixed'?'stroke-dasharray="4 6"':'';
+    const w=t==='red'||(a==='eira'&&b==='ralfur')?4.2:t==='blood'?3.2:2.4;
+    edges+=`<path class="g-edge" data-a="${a}" data-b="${b}" d="M${A.x},${A.y} Q${mx},${my} ${B.x},${B.y}" stroke="${TC[t]||TC.grey}" stroke-width="${w}" ${dash} opacity="${t==='grey'?0.55:0.8}"/>`;
+    if(lbl)labels+=`<text class="g-lbl" x="${mx}" y="${my-4}">${lbl}</text>`;
+  });
+  GN.forEach(([id,x,y,big])=>{
+    const e=byId(id);const r=big?46:33;
+    const clip='c'+id;
+    nodes+=`<g class="g-node${big?' big':''}" data-id="${id}" onclick="go('article:${id==='ralfur'?'ralfur':id}')" transform="translate(${x},${y})">
+      <defs><clipPath id="${clip}"><circle r="${r}"/></clipPath></defs>
+      <circle class="ph" r="${r}"/>
+      <foreignObject x="${-r}" y="${-r}" width="${r*2}" height="${r*2}" clip-path="url(#${clip})"><div class="p-av" style="width:${r*2}px;height:${r*2}px">${pic(e,id)}</div></foreignObject>
+      <text y="${r+24}">${e.name}</text></g>`;
+  });
+  wrap.innerHTML=`<svg viewBox="0 0 1400 920" xmlns="http://www.w3.org/2000/svg">${edges}${labels}${nodes}</svg>`;
+  // hover highlight
+  wrap.querySelectorAll('.g-node').forEach(n=>{
+    n.addEventListener('mouseenter',()=>{
+      const id=n.dataset.id;
+      wrap.querySelectorAll('.g-edge').forEach(ed=>{
+        const on=ed.dataset.a===id||ed.dataset.b===id;
+        ed.classList.toggle('dim',!on);
+      });
+      wrap.querySelectorAll('.g-node').forEach(nn=>{
+        const related=[...wrap.querySelectorAll('.g-edge')].some(ed=>(ed.dataset.a===id&&ed.dataset.b===nn.dataset.id)||(ed.dataset.b===id&&ed.dataset.a===nn.dataset.id));
+        nn.classList.toggle('dim',!(related||nn.dataset.id===id));
+      });
+    });
+    n.addEventListener('mouseleave',()=>{
+      wrap.querySelectorAll('.g-edge').forEach(ed=>ed.classList.remove('dim'));
+      wrap.querySelectorAll('.g-node').forEach(nn=>nn.classList.remove('dim'));
+    });
+  });
+  renderFam();
+  renderPortraits();
+}
+const FAM=[
+ {g:'G1 — الدم الأصلي',m:[['فالندور','إيلندوري — الجيل الأول'],['ريونا','المرأة البشرية — والدة G1 الثلاثة'],['ميريسا','زوجة ثيّار — «ذات الدم الضعيف»'],['ثيّار','من نسل فالندور'],['سيلماريا','الخالدة — أرملة إلثارون']]},
+ {g:'G2 — أولاد الثلاثة',m:[['ليث نورلين','من ميريسا'],['هَيْرون','من ميريسا'],['أبناء ريونا الثلاثة','النورلين']]},
+ {g:'G3 — أحفاد الثمانية',m:[['فارمون','التوأم'],['ريهان','التوأم'],['سيلفان','—'],['الفرعان','نورلين/فارميون']]},
+ {g:'G4 — الهجائن',m:[['النورلين الهجائن','العمق'],['مي-نالو سيرافيل','G4 هجينية [معتمد]'],['اللينيار','سلالة الهجناء']]},
+ {g:'G5 — الورثة',m:[['آرون','حفيد إيريثال'],['جَلْمَدان','الشمال'],['بَرْدَان †','آوى الهجناء'],['الثلجاء','ابنة بَرْدَان']]},
+ {g:'G6 — الأخير',m:[['إيرا','~320 — البطلة'],['أخوها †322','—'],['دفعة الشظية','333–338']]}
+];
+function renderFam(){
+  const el=document.getElementById('famCols');
+  if(el.dataset.done)return;el.dataset.done='1';
+  el.innerHTML=FAM.map(c=>`<div class="fam-col"><h5>${c.g}</h5>${c.m.map(m=>
+   `<div class="fam-m"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>`).join('');
+}
+function renderPortraits(){
+  const el=document.getElementById('portraitGrid');
+  if(el.dataset.done)return;el.dataset.done='1';
+  el.innerHTML=P.map(p=>{
+    const has=PORTRAITS.has(p.id);
+    return `<div class="ptile" onclick="go('article:${p.id}')">
+      <div class="pimg">${has?`<img src="img/p/${p.id}.jpg" alt="">`:pic(p,p.id)}</div>
+      <div class="pb"><b>${p.name}</b><span>${p.epi}</span>
+      <div class="st ${has?'':'pending'}">${has?'✓ بورتريه مُصمَّم':'◌ الصورة قيد التصميم'}</div></div></div>`;
+  }).join('');
+}
+document.getElementById('tabGraph').addEventListener('click',function(){
+  this.classList.add('on');document.getElementById('tabFam').classList.remove('on');document.getElementById('tabPortraits').classList.remove('on');
+  document.getElementById('relGraph').style.display='';document.getElementById('relFam').style.display='none';document.getElementById('relPortraits').style.display='none';
+});
+document.getElementById('tabFam').addEventListener('click',function(){
+  this.classList.add('on');document.getElementById('tabGraph').classList.remove('on');document.getElementById('tabPortraits').classList.remove('on');
+  document.getElementById('relGraph').style.display='none';document.getElementById('relFam').style.display='';document.getElementById('relPortraits').style.display='none';
+});
+document.getElementById('tabPortraits').addEventListener('click',function(){
+  this.classList.add('on');document.getElementById('tabGraph').classList.remove('on');document.getElementById('tabFam').classList.remove('on');
+  document.getElementById('relGraph').style.display='none';document.getElementById('relFam').style.display='none';document.getElementById('relPortraits').style.display='';
+});
+
+/* =================== PALETTE =================== */
+const palette=document.getElementById('palette'),palInput=document.getElementById('palInput'),palList=document.getElementById('palList');
+let palSel=0,palRes=[];
+function openPal(){palette.classList.add('on');palInput.value='';palInput.focus();palRender('')}
+function closePal(){palette.classList.remove('on')}
+function palRender(q){
+  const all=[
+   ...K.map(k=>({em:k.em,name:k.name,sub:k.epi,view:'article:'+k.name})),
+   ...P.map(p=>({em:p.em,name:p.name,sub:p.epi,view:'article:'+p.id})),
+   ...TL.map(e=>({em:'⏳',name:e.y+' — '+e.t,sub:e.d.slice(0,60),view:'timeline'})),
+   {em:'🗺️',name:'الأتلس التفاعلي',sub:'الخريطة والدبابيس',view:'map'},
+   {em:'📜',name:'السحر واللغات',sub:'الكلمات السبع',view:'langs'},
+   {em:'⚖️',name:'الحوكمة والفهرس',sub:'نظام الوثائق',view:'gov'},
+  ];
+  palRes=q?all.filter(x=>(x.name+' '+x.sub).includes(q)):all.slice(0,12);
+  palSel=0;
+  palList.innerHTML=palRes.map((r,i)=>`<div class="pal-item${i===0?' sel':''}" data-v="${r.view}"><div class="em">${r.em}</div><div><b>${r.name}</b><span>${r.sub}</span></div></div>`).join('')
+   ||'<div style="padding:1.15rem;color:var(--dim);text-align:center">لا نتائج</div>';
+  palList.querySelectorAll('.pal-item').forEach(el=>el.addEventListener('click',()=>{go(el.dataset.v);closePal()}));
+}
+palInput.addEventListener('input',()=>palRender(palInput.value.trim()));
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal()}
+  if(e.key==='Escape')closePal();
+  if(palette.classList.contains('on')){
+    const items=[...palList.querySelectorAll('.pal-item')];
+    if(e.key==='ArrowDown'){e.preventDefault();palSel=Math.min(palSel+1,items.length-1)}
+    if(e.key==='ArrowUp'){e.preventDefault();palSel=Math.max(palSel-1,0)}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){items.forEach((el,i)=>el.classList.toggle('sel',i===palSel));items[palSel]?.scrollIntoView({block:'nearest'})}
+    if(e.key==='Enter'&&items[palSel]){go(items[palSel].dataset.v);closePal()}
+  }
+});
+document.getElementById('searchBtn').addEventListener('click',openPal);
+palette.addEventListener('click',e=>{if(e.target===palette)closePal()});
+
+/* =================== SIDEBAR COLLAPSE =================== */
+document.getElementById('collapseSide').addEventListener('click',()=>document.body.classList.toggle('side-collapsed'));
+
+/* =================== INIT =================== */
+renderDash();
+go('dashboard');
+</script>
+</body>
+</html>
