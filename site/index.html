@@ -393,6 +393,18 @@ body.side-collapsed{--side:0px}
       <h1 style="font-family:'Amiri',serif;color:var(--gold2);font-size:2.15rem;margin:.25rem 0 .45rem">الخط الزمني — عقد الحكاية</h1>
       <p style="color:var(--dim);margin-bottom:1.85rem">من ميلاد إيرا (~٣٢٠) إلى ما بعد البوابة (٣٤٠+). الزمن يُحصى بالوقت لا بالسنة.</p>
       <div class="tl-full" id="tlFull"></div>
+      <div style="background:linear-gradient(135deg,rgba(142,47,47,.16),rgba(201,164,92,.08));border:1px solid rgba(201,164,92,.3);border-radius:14px;padding:1rem 1.15rem;margin:1.6rem 0 0">
+        <b style="font-family:Amiri,serif;font-size:1.05rem;color:var(--gold2)">🕯️ قبل الحكاية — حرب السهول البيضاء (ع.م 248–250) <span style="font-size:.72rem;color:#e2a29a">[مقترح — معتمد بأمر المؤلف]</span></b>
+        <div style="font-size:.88rem;color:var(--dim);line-height:1.9;margin-top:.5rem">
+          <b style="color:var(--text)">حرب ثانوية بين فارميون ورعدان</b> على «السهول البيضاء» — شريط الحدود بين طريق الحبوب والثلج [118] ·
+          <b style="color:var(--text)">النتيجة:</b> ضمّ الشريط وتهجير «أهل السهل» — ومفاتيح بيوتٍ لا تُفتح، وقرى مُحيت من السجل وبقيت في نشيد ·
+          <b style="color:var(--text)">الجذر الخفي:</b> «خبزٌ لم يصل منذ جيلين» [103] بدأ هنا بالضبط (الجيل≈45 [92] → 248) ← «ثلجاء» 338 · و«الشمال لا ينسى» [113] صار له ما لا يُنسى ·
+          <b style="color:var(--text)">ساهِر — كاتب الأسماء:</b> حفيد المهجّرين، يكتب أسماء القرى الممحوة سراً، ويحمل مفتاح بيتٍ لم يره ·
+          <b style="color:var(--text)">يوم المفتاح:</b> عيد حداد المنفيين مقابل «يوم النسيان» الرسمي (136) — الذاكرة ضد النسيان ·
+          <b style="color:var(--text)">ثلاثة أسماء لحرب واحدة:</b> «حرب تأمين طريق الحبوب» (السجلّ) / «حرب السهول البيضاء» (الناس) / «عام الاقتلاع» (المنفيون) ·
+          <span style="color:#e2a29a">إلهام موثّق (آليات لا وجه) من تاريخ القضية الفلسطينية — في الهامش، ولا يُنسب إليها</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -449,7 +461,7 @@ body.side-collapsed{--side:0px}
 
   <!-- GOVERNANCE -->
   <!-- ENCYCLOPEDIA -->
-  <div class="view" id="v-encyc"><div class="wrap"><h2 style="margin:.2rem 0 1rem">📗 الموسوعة الشاملة — 50 مدخلاً <span style="font-size:.8rem;color:var(--dim)">31 مصدراً (88–119) + 19 مدخلاً (120–138) — الاقتباس = اعتماد · الجديد [مقترح] · التعارضات تُعرض ولا تُحسم</span></h2><div style="background:linear-gradient(135deg,rgba(142,47,47,.18),rgba(201,164,92,.08));border:1px solid rgba(201,164,92,.3);border-radius:14px;padding:1rem 1.15rem;margin:0 0 1.1rem">
+  <div class="view" id="v-encyc"><div class="wrap"><h2 style="margin:.2rem 0 1rem">📗 الموسوعة الشاملة — 51 مدخلاً <span style="font-size:.8rem;color:var(--dim)">31 مصدراً (88–119) + 20 مدخلاً (120–139) — الاقتباس = اعتماد · الجديد [مقترح] · التعارضات تُعرض ولا تُحسم</span></h2><div style="background:linear-gradient(135deg,rgba(142,47,47,.18),rgba(201,164,92,.08));border:1px solid rgba(201,164,92,.3);border-radius:14px;padding:1rem 1.15rem;margin:0 0 1.1rem">
   <div style="background:linear-gradient(135deg,rgba(90,120,70,.16),rgba(201,164,92,.08));border:1px solid rgba(201,164,92,.3);border-radius:14px;padding:1rem 1.15rem;margin:0 0 1.1rem">
   <b style="font-family:Amiri,serif;font-size:1.05rem;color:var(--gold2)">🌾 138 — يوميات نارولين واقتصادها <span style="font-size:.72rem;color:#e2a29a">[موثّق + تفاصيل مقترحة]</span></b>
   <div style="font-size:.87rem;color:var(--dim);line-height:1.85;margin-top:.5rem">
@@ -555,7 +567,7 @@ const CATS=[
  {id:'gov',name:'الحوكمة والمصادر',icon:'📚',items:[
    {id:'govv',name:'نظام الوثائق والفهرس',icon:'⚖️',view:'gov'},
  ]},
- {id:'encyc',name:'الموسوعة الشاملة (50)',icon:'📗',items:[
+ {id:'encyc',name:'الموسوعة الشاملة (51)',icon:'📗',items:[
    {id:'encycv',name:'المصادر 88–119 + المداخل 120–133',icon:'📗',view:'encyc'},
  ]},
 ];
@@ -612,6 +624,7 @@ const ENC=[
  {n:'136',t:'معجم التفاصيل الدقيقة — الليلة والحرب والصدى',s:'hist',st:'معتمد',d:'14 تفصيلة ملمسية: تشريح الليلة (اسم مضلل، إشارة، علامة، ورقة الأسماء، الحفر الثاني، الحداد) + ملمس الحرب (الشظايا الميتة، أرض الرماد، الوجوه الباهتة، الكذبة المكتوبة) + الصدى (يوم النسيان، قانون الاسم، الجرح المعلَّق، الأرقام المتناقضة) [مقترح]'},
  {n:'137',t:'نظام اللغات النارولينية — الشجرة والقواعد',s:'hist',st:'معتمد',d:'شجرة من خمسة فروع من الجذور السبعة [60/70] + قواعد مقترحة + أصول الأسماء + «الكتابة بالرماد» [102] — بناء على منهج تولكين'},
  {n:'138',t:'يوميات نارولين واقتصادها',s:'hist',st:'معتمد',d:'دورة الشجرة + الموقد والحرف [102] + العملة (نواة/ظل/تاج) [مقترح] + الطعام كخريطة طبقية + الجوع كسياسة [103] + بيروقراطية القمع [38] — على درس مارتن'},
+ {n:'139',t:'حرب السهول البيضاء — جرح الأرض والمنفى',s:'hist',st:'معتمد',d:'حرب ثانوية فارميون×رعدان (ع.م 248–250) على شريط السهول البيضاء: ضمّ وتهجير «أهل السهل» + ساهِر كاتب الأسماء + يوم المفتاح مقابل يوم النسيان + جذر «خبز لم يصل منذ جيلين» [103] — إلهام موثّق كآليات من التاريخ'},
 ];
 function renderEnc(){
   const order=['atlas','people','org','hist','magic','ref'];
@@ -1007,7 +1020,7 @@ function renderGov(){
    {t:'🏛️ المؤسسات',l:['98 — دليل القوى','101/102 — الشظايا والأجهزة','108 — أديرة الصمت','120/122/124 — منصات المعرفة ووراء الوثائق والأشباح','133 — المجلس الأعظم 🔒']},
    {t:'⏳ التاريخ',l:['91/92 — الخط والأجيال','97 — الأحداث الخمسة','134 — الحرب العالمية القديمة (حرب الظل)','135 — ليلة قتل الهجناء (ع.م 322)','136 — معجم التفاصيل الدقيقة']},
    {t:'✨ السحر واللغات',l:['95/100 — الهاوية والشبكة','99 — النبوءات','106/107 — المعايرة وVos/Vae']},
-   {t:'📚 المصادر',l:['google_drive/ — 116 ملفاً','119 — المنظومة والفهرس','مراجعة الاتساق','📗 الموسوعة الشاملة — 50 مدخلاً (120–138)','132 — التعارضات المفتوحة']},
+   {t:'📚 المصادر',l:['google_drive/ — 116 ملفاً','119 — المنظومة والفهرس','مراجعة الاتساق','📗 الموسوعة الشاملة — 51 مدخلاً (120–139)','132 — التعارضات المفتوحة']},
   ];
   document.getElementById('govIndex').innerHTML=idx.map(x=>
    `<div class="widget"><div class="widget-h">${x.t}</div><div class="widget-b">${x.l.map(i=>`<div style="padding:.42rem 0;border-bottom:1px dashed rgba(56,43,46,.6);font-size:.9rem">${i}</div>`).join('')}</div></div>`).join('');
